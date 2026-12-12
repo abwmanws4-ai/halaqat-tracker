@@ -198,7 +198,7 @@ const av=rs=>rs.length?Math.round(rs.reduce((s,r)=>s+pc(r.i),0)/rs.length):0;
 const prevM=m=>{const a=[...new Set(D.map(r=>r.m))].filter(x=>x<m);return a.length?Math.max(...a):0};
 const dl=d=>d==null?'':(d>0?'▲ '+d:d<0?'▼ '+(-d):'● 0')+' عن الشهر السابق';
 const dc=d=>d>0?'g':d<0?'r':'n';
-const top=rs=>{const o={};rs.forEach(r=>{if(r.o)o[r.o]=(o[r.o]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(e=>e[0]+' ('+e[1]+')').join('، ')};
+const topObs=rs=>{const o={};rs.forEach(r=>{if(r.o)o[r.o]=(o[r.o]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(e=>e[0]+' ('+e[1]+')').join('، ')};
 function exl(){return $('ex').value.split('\n').map(s=>s.trim()).filter(Boolean)}
 
 async function doLogin(){
@@ -260,7 +260,7 @@ function fbk(h,rs,a,pa,its){
   let t='السلام عليكم أستاذ حلقة '+h+'،\nملخص شهرك حتى الأسبوع '+w+': أرسلت '+rs.length+' تقارير، ومتوسط تنفيذك '+a+'%.\n';
   if(pa!=null) t+=(a>pa?'تحسّنت عن الشهر السابق ('+pa+'% إلى '+a+'%)، بارك الله فيك.':a<pa?'انخفض متوسطك عن الشهر السابق ('+pa+'% إلى '+a+'%)، فلنراجع معًا ما عاقك.':'متوسطك مثل الشهر السابق، فلنرفعه خطوة.')+'\n';
   if(its.length>1) t+='أكثر بنودك التزامًا: '+its[0][0]+'، وأحوجها إلى اهتمام: '+its[its.length-1][0]+'.\n';
-  const o=top(rs); if(o) t+='أبرز العوائق: '+o+'.\n';
+  const o=topObs(rs); if(o) t+='أبرز العوائق: '+o+'.\n';
   if(rs.some(r=>r.s)) t+='وصلنا طلبك للدعم وسنتواصل معك قريبًا.\n';
   return t+'وفقك الله وسدّد خطاك.';
 }
@@ -289,12 +289,12 @@ function gm(){
   const A=Math.round(rows.reduce((s,r)=>s+r.a,0)/(rows.length||1));
   const pa=pm?(()=>{const p=D.filter(r=>r.m===pm),ph=[...new Set(p.map(r=>r.h))];return Math.round(ph.reduce((s,h)=>s+av(rsOf(h,pm)),0)/(ph.length||1))})():null;
   const miss=exl().filter(h=>!hs.includes(h));
-  const t='تقرير شهر '+ml(m)+' لجميع الحلقات\nعدد الحلقات المرسِلة: '+rows.length+(exl().length?' من '+exl().length:'')+'\nمتوسط التنفيذ العام: '+A+'%'+(pa!=null?' (السابق '+pa+'%)':'')+'\nأعلى الحلقات: '+rows.slice(0,3).map(r=>r.h+' '+r.a+'%').join('، ')+'\nأبرز العوائق: '+(top(all)||'لا يوجد')+'\nطلبوا دعمًا: '+(rows.filter(r=>r.s).map(r=>r.h).join('، ')||'لا أحد')+'\nلم يرسلوا: '+(miss.join('، ')||'لا أحد');
+  const t='تقرير شهر '+ml(m)+' لجميع الحلقات\nعدد الحلقات المرسِلة: '+rows.length+(exl().length?' من '+exl().length:'')+'\nمتوسط التنفيذ العام: '+A+'%'+(pa!=null?' (السابق '+pa+'%)':'')+'\nأعلى الحلقات: '+rows.slice(0,3).map(r=>r.h+' '+r.a+'%').join('، ')+'\nأبرز العوائق: '+(topObs(all)||'لا يوجد')+'\nطلبوا دعمًا: '+(rows.filter(r=>r.s).map(r=>r.h).join('، ')||'لا أحد')+'\nلم يرسلوا: '+(miss.join('، ')||'لا أحد');
   $('rep').innerHTML=`<div class="card"><h2>تقرير الشهر لجميع الحلقات: ${ml(m)}</h2>
     <div class="big ${cl(A)}">${A}%</div>
     <p class="m">متوسط التنفيذ العام${pa!=null?' · السابق '+pa+'% · <b class="'+dc(A-pa)+'">'+dl(A-pa)+'</b>':''}</p>
     <table><tr><th>الحلقة</th><th>التنفيذ</th><th>عن السابق</th><th>التقارير</th></tr>${rows.map(r=>`<tr><td>${E(r.h)}${r.s?' ⚠':''}</td><td class="${cl(r.a)}">${r.a}%</td><td class="${r.d==null?'n':dc(r.d)}">${r.d==null?'-':(r.d>0?'▲ ':r.d<0?'▼ ':'')+Math.abs(r.d)}</td><td>${r.n}</td></tr>`).join('')}</table>
-    <p><b>أبرز العوائق:</b> ${E(top(all))||'لا يوجد'}</p>
+    <p><b>أبرز العوائق:</b> ${E(topObs(all))||'لا يوجد'}</p>
     <p><b>لم يرسلوا:</b> ${E(miss.join('، '))||'لا أحد'}</p>
     <textarea id="gt" rows="7" readonly>${E(t)}</textarea>
     <div class="acts np"><button class="btn s" onclick="cp('gt')">نسخ الملخص</button><button class="btn s" onclick="window.print()">طباعة / PDF</button></div></div>`;
