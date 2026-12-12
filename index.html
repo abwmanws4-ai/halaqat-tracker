@@ -47,7 +47,7 @@ body{
   background:radial-gradient(circle at 15% 20%, rgba(200,155,60,0.22), transparent 45%);
   pointer-events:none;
 }
-.hero-inner{max-width:920px; margin:0 auto; position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.hero-inner{max-width:960px; margin:0 auto; position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
 .brand{display:flex; align-items:center; gap:12px}
 .brand-icon{
   width:44px; height:44px; border-radius:13px;
@@ -61,7 +61,7 @@ body{
   color:#fff7e2; padding:5px 13px; border-radius:999px; font-size:13px; font-weight:700;
 }
 
-.wrap{max-width:920px; margin:-34px auto 0; padding:0 clamp(10px,2vw,16px) 64px; position:relative; z-index:2}
+.wrap{max-width:960px; margin:-34px auto 0; padding:0 clamp(10px,2vw,16px) 64px; position:relative; z-index:2}
 .card{
   background:var(--surface); border:1px solid var(--border);
   border-radius:var(--radius); padding:clamp(14px,2.5vw,22px); margin-bottom:16px;
@@ -98,8 +98,7 @@ input[readonly]{opacity:0.85; cursor:default}
 
 .att-summary{
   display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;
-  background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px;
-  text-align:center;
+  background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center;
 }
 .att-box span{display:block; font-size:12px; color:var(--muted); font-weight:700}
 .att-box b{font-size:18px; font-weight:800}
@@ -113,16 +112,12 @@ input[readonly]{opacity:0.85; cursor:default}
 .live-bar i{display:block; height:100%; border-radius:999px; transition:width .3s ease}
 .live-pct{font-size:19px; font-weight:800; min-width:52px; text-align:left}
 
-.item-card{
-  background:var(--surface-2); border:1px solid var(--border);
-  border-radius:13px; padding:11px; margin-bottom:10px;
-}
+.item-card{background:var(--surface-2); border:1px solid var(--border); border-radius:13px; padding:11px; margin-bottom:10px}
 .item-top{display:grid; grid-template-columns:1fr 38px; gap:8px; margin-bottom:8px}
 .item-bot{display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center}
 .x-btn{
   width:38px; height:42px; border-radius:10px; border:1px solid var(--border);
-  background:var(--surface); color:var(--muted); cursor:pointer; font-size:16px;
-  display:grid; place-items:center; transition:.15s;
+  background:var(--surface); color:var(--muted); cursor:pointer; font-size:16px; display:grid; place-items:center;
 }
 .x-btn:hover{background:var(--red-soft); color:var(--red); border-color:var(--red)}
 .st-btn{
@@ -137,8 +132,7 @@ input[readonly]{opacity:0.85; cursor:default}
 .chips{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 6px}
 .chip{
   font-family:inherit; font-size:13.2px; font-weight:500; padding:6px 12px;
-  border-radius:999px; border:1px solid var(--border); background:var(--surface);
-  color:var(--text); cursor:pointer; transition:.15s;
+  border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer;
 }
 .chip:hover{border-color:var(--primary); background:var(--primary-soft); color:var(--primary)}
 
@@ -146,8 +140,7 @@ input[readonly]{opacity:0.85; cursor:default}
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   font-family:inherit; font-weight:700; font-size:14.5px; padding:9px 15px;
   border-radius:11px; border:1.5px solid var(--primary);
-  background:var(--primary); color:#fff; text-decoration:none; cursor:pointer;
-  min-height:42px; transition:.18s;
+  background:var(--primary); color:#fff; text-decoration:none; cursor:pointer; min-height:42px; transition:.18s;
 }
 .btn:hover{background:var(--primary-2); border-color:var(--primary-2)}
 .btn:disabled{opacity:0.6; cursor:not-allowed}
@@ -161,13 +154,11 @@ input[readonly]{opacity:0.85; cursor:default}
 
 .tabs{
   display:flex; gap:6px; background:var(--surface); padding:6px;
-  border-radius:14px; border:1px solid var(--border); margin-bottom:16px;
-  box-shadow:var(--shadow); overflow-x:auto;
+  border-radius:14px; border:1px solid var(--border); margin-bottom:16px; box-shadow:var(--shadow); overflow-x:auto;
 }
 .tab{
   flex:1; min-width:120px; border:0; background:transparent; color:var(--muted);
-  font-family:inherit; font-weight:700; font-size:14px; padding:10px 12px;
-  border-radius:10px; cursor:pointer; transition:.18s; white-space:nowrap;
+  font-family:inherit; font-weight:700; font-size:14px; padding:10px 12px; border-radius:10px; cursor:pointer; white-space:nowrap;
 }
 .tab.active{background:var(--primary); color:#fff}
 
@@ -178,20 +169,31 @@ input[readonly]{opacity:0.85; cursor:default}
 }
 .ck-box input{width:18px; height:18px; margin:0; accent-color:var(--amber)}
 
-.cred-card{
-  background:var(--accent-soft); border:1.5px solid var(--accent);
-  border-radius:14px; padding:16px; margin:14px 0;
-}
+.cred-card{background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:14px; padding:16px; margin:14px 0}
 .cred-code{
   font-family:monospace; font-size:22px; font-weight:800; letter-spacing:2px;
   background:var(--surface); padding:8px 14px; border-radius:10px; display:inline-block;
   border:1px dashed var(--accent); color:var(--primary); margin:6px 0;
 }
 
-.rw{
-  padding:13px; border:1px solid var(--border); border-radius:13px;
-  background:var(--surface-2); margin-bottom:10px;
+/* الرسوم البيانية وصناديق التوصيات */
+.chart-box{
+  background:var(--surface-2); border:1px solid var(--border);
+  border-radius:14px; padding:14px; margin:14px 0; overflow-x:auto;
 }
+.chart-head{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap}
+.chart-title{font-weight:800; font-size:15px; color:var(--primary)}
+.legend{display:flex; gap:14px; font-size:12.5px; color:var(--muted); font-weight:700}
+.legend i{display:inline-block; width:11px; height:11px; border-radius:3px; margin-left:5px; vertical-align:middle}
+.rec-box{
+  background:var(--primary-soft); border:1px solid var(--border); border-right:4px solid var(--primary);
+  border-radius:12px; padding:14px 16px; margin:14px 0;
+}
+.rec-box h4{margin:0 0 8px; color:var(--primary); font-size:15.5px}
+.rec-box ul{margin:0; padding-right:18px}
+.rec-box li{margin-bottom:5px; font-size:14.2px}
+
+.rw{padding:13px; border:1px solid var(--border); border-radius:13px; background:var(--surface-2); margin-bottom:10px}
 .top-row{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
 .bar{height:9px; border-radius:999px; background:var(--border); overflow:hidden; margin:8px 0}
 .bar i{display:block; height:100%; border-radius:999px}
@@ -224,7 +226,8 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
   .np,.hero{display:none!important}
   body{background:#fff; color:#000}
   .wrap{margin:0; max-width:100%; padding:0}
-  .card{box-shadow:none; border:1px solid #ccc}
+  .card{box-shadow:none; border:1px solid #ccc; break-inside:avoid}
+  .chart-box{break-inside:avoid; overflow:visible}
   .table-wrap{overflow:visible}
   table{min-width:0}
 }
@@ -243,7 +246,10 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
         <p id="heroSub">نظام المتابعة الأسبوعية والحضور والتقييم الشهري</p>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="badge-role" id="roleBadge">بوابة الأستاذ</span><button id="adminLogoutTop" class="btn sm" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.35);color:#fff" hidden onclick="logout()">تسجيل خروج</button></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="badge-role" id="roleBadge">بوابة الأستاذ</span>
+      <button id="adminLogoutTop" class="btn sm" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.35);color:#fff" hidden onclick="logout()">تسجيل خروج</button>
+    </div>
   </div>
 </header>
 
@@ -259,9 +265,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
     <datalist id="hl"></datalist>
     <label>كلمة المرور</label>
     <input id="tlP" type="password" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter')tLogin()">
-    <div class="acts">
-      <button class="btn" id="tlBtn" style="width:100%" onclick="tLogin()">دخول</button>
-    </div>
+    <div class="acts"><button class="btn" id="tlBtn" style="width:100%" onclick="tLogin()">دخول</button></div>
     <div id="tlMsg"></div>
   </div>
 </section>
@@ -275,9 +279,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
     <input id="cp1" type="password" placeholder="اكتب كلمتك الجديدة">
     <label>تأكيد كلمة المرور الجديدة</label>
     <input id="cp2" type="password" placeholder="أعد كتابة الكلمة الجديدة" onkeydown="if(event.key==='Enter')doChangePass()">
-    <div class="acts">
-      <button class="btn" id="cpBtn" style="width:100%" onclick="doChangePass()">حفظ والدخول للنظام</button>
-    </div>
+    <div class="acts"><button class="btn" id="cpBtn" style="width:100%" onclick="doChangePass()">حفظ والدخول للنظام</button></div>
     <div id="cpMsg"></div>
   </div>
 </section>
@@ -286,45 +288,22 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 <section id="teacher" class="np" hidden>
   <div class="card">
     <div class="card-head">
-      <h2 class="card-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        بيانات الحلقة والتاريخ
-      </h2>
+      <h2 class="card-title">بيانات الحلقة والتاريخ</h2>
       <button class="btn s sm" onclick="tLogout()">تسجيل خروج</button>
     </div>
     <div class="grid-3">
-      <div>
-        <label>اسم الحلقة (موثّق)</label>
-        <input id="h" readonly>
-      </div>
-      <div>
-        <label>رقم الأسبوع في الشهر</label>
-        <select id="w" onchange="sv()"></select>
-      </div>
-      <div>
-        <label>التاريخ</label>
-        <input id="dt" type="date" onchange="sv()">
-      </div>
+      <div><label>اسم الحلقة (موثّق)</label><input id="h" readonly></div>
+      <div><label>رقم الأسبوع في الشهر</label><select id="w" onchange="sv()"></select></div>
+      <div><label>التاريخ</label><input id="dt" type="date" onchange="sv()"></div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-head">
-      <h2 class="card-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        تحضير أفراد الحلقة (بالأرقام)
-      </h2>
-    </div>
+    <div class="card-head"><h2 class="card-title">تحضير أفراد الحلقة (بالأرقام)</h2></div>
     <p class="m">يُحفظ <b>عدد أفراد الحلقة</b> ثابتًا لديك تلقائيًا كل أسبوع، ولا تحتاج لتعديله إلا عند إضافة أو نقص فرد.</p>
     <div class="grid-2">
-      <div>
-        <label>إجمالي عدد أفراد الحلقة (ثابت)</label>
-        <input id="tc" type="number" min="0" inputmode="numeric" placeholder="مثلًا: 15" oninput="sv()">
-      </div>
-      <div>
-        <label>عدد الحاضرين هذا الأسبوع</label>
-        <input id="pr" type="number" min="0" inputmode="numeric" placeholder="مثلًا: 13" oninput="sv()">
-      </div>
+      <div><label>إجمالي عدد أفراد الحلقة (ثابت)</label><input id="tc" type="number" min="0" inputmode="numeric" placeholder="مثلًا: 15" oninput="sv()"></div>
+      <div><label>عدد الحاضرين هذا الأسبوع</label><input id="pr" type="number" min="0" inputmode="numeric" placeholder="مثلًا: 13" oninput="sv()"></div>
     </div>
     <div class="att-summary">
       <div class="att-box"><span>الحاضرون</span><b class="g" id="sPr">-</b></div>
@@ -335,10 +314,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 
   <div class="card">
     <div class="card-head">
-      <h2 class="card-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        بنود المتابعة الأسبوعية
-      </h2>
+      <h2 class="card-title">بنود المتابعة الأسبوعية</h2>
       <button class="btn s sm" onclick="add()">+ إضافة بند</button>
     </div>
     <div class="live-box">
@@ -353,35 +329,18 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
   </div>
 
   <div class="card">
-    <div class="card-head">
-      <h2 class="card-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        العوائق والملاحظات
-      </h2>
-    </div>
+    <div class="card-head"><h2 class="card-title">العوائق والملاحظات</h2></div>
     <div class="grid-2">
-      <div>
-        <label>أبرز عائق هذا الأسبوع</label>
-        <select id="o" onchange="sv()"></select>
-      </div>
-      <div>
-        <label>الخطوة القادمة</label>
-        <input id="x" placeholder="ما الذي ستركز عليه الأسبوع القادم؟" oninput="sv()">
-      </div>
+      <div><label>أبرز عائق هذا الأسبوع</label><select id="o" onchange="sv()"></select></div>
+      <div><label>الخطوة القادمة</label><input id="x" placeholder="ما الذي ستركز عليه الأسبوع القادم؟" oninput="sv()"></div>
     </div>
     <label>ملاحظة قصيرة (دون ذكر أسماء أشخاص)</label>
     <textarea id="n" rows="2" placeholder="أي توضيح أو مقترح تود إيصاله للمتابِع..." oninput="sv()"></textarea>
-    <label class="ck-box">
-      <input type="checkbox" id="s" onchange="sv()">
-      <span>أحتاج إلى دعم أو تواصل خاص من المتابِع</span>
-    </label>
+    <label class="ck-box"><input type="checkbox" id="s" onchange="sv()"><span>أحتاج إلى دعم أو تواصل خاص من المتابِع</span></label>
   </div>
 
   <div class="card">
-    <button class="btn" id="sendBtn" style="width:100%;font-size:16px;padding:13px" onclick="send()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      إرسال تقريري إلى المتابِع
-    </button>
+    <button class="btn" id="sendBtn" style="width:100%;font-size:16px;padding:13px" onclick="send()">إرسال تقريري إلى المتابِع</button>
     <div id="tm"></div>
     <div class="acts" style="justify-content:space-between;align-items:center;margin-top:14px">
       <span class="m" style="margin:0">يُحفظ التقرير تلقائيًا في جهازك ويُرسل عند توفر الإنترنت.</span>
@@ -394,11 +353,9 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 <section id="loginBox" class="np" hidden>
   <div class="card" style="max-width:460px;margin:20px auto">
     <h2 class="card-title" style="margin-bottom:8px">دخول لوحة المتابِع</h2>
-    <p class="m">أدخل الرمز السري للوصول إلى تقارير الحلقات وإدارة حسابات الأساتذة.</p>
+    <p class="m">أدخل الرمز السري للوصول إلى التقارير التحليلية وإدارة حسابات الأساتذة.</p>
     <input id="keyIn" type="password" placeholder="أدخل الرمز السري" onkeydown="if(event.key==='Enter')doLogin()">
-    <div class="acts">
-      <button class="btn" style="width:100%" onclick="doLogin()">تسجيل الدخول</button>
-    </div>
+    <div class="acts"><button class="btn" style="width:100%" onclick="doLogin()">تسجيل الدخول</button></div>
     <div id="lmsg"></div>
   </div>
 </section>
@@ -410,7 +367,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
   <div class="tabs">
     <button class="tab active" id="tb1" onclick="setTab(1)">لوحة الأداء والحضور</button>
     <button class="tab" id="tb2" onclick="setTab(2)">التقارير والنسخ الاحتياطي</button>
-    <button class="tab" id="tb3" onclick="setTab(3)">إدارة الحلقات وكلمات المرور</button>
+    <button class="tab" id="tb3" onclick="setTab(3)">إدارة الحلقات والبيانات</button>
   </div>
 
   <div id="pane1">
@@ -420,7 +377,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <select id="mo" onchange="dash()" style="width:auto;min-width:170px"></select>
           <button class="btn s" onclick="load()">تحديث</button>
-          <button class="btn" onclick="gm()">تقرير الشهر للجميع</button>
+          <button class="btn" onclick="gm()">التقرير التحليلي الشامل</button>
         </div>
       </div>
       <p class="m" id="info"></p>
@@ -431,9 +388,9 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
   <div id="pane2" hidden>
     <div class="card">
       <h2 class="card-title" style="margin-bottom:8px">التقارير الرسمية وحفظ البيانات على جهازك</h2>
-      <p class="m">يمكنك إصدار التقرير الشهري الشامل للطباعة (PDF)، أو تصدير بيانات الشهر مع الحضور والغياب إلى Excel، أو حفظ نسخة احتياطية كاملة.</p>
+      <p class="m">أصدِر التقرير التحليلي الشامل مع الرسوم البيانية للطباعة (PDF)، أو صدّر بيانات الشهر إلى Excel، أو احفظ نسخة احتياطية كاملة.</p>
       <div class="acts">
-        <button class="btn" onclick="gm()">إصدار تقرير الشهر لجميع الحلقات</button>
+        <button class="btn" onclick="gm()">إصدار التقرير التحليلي الشامل</button>
         <button class="btn gold" onclick="exportCSV()">تصدير جدول Excel (CSV)</button>
         <button class="btn s" onclick="exportJSON()">حفظ نسخة احتياطية كاملة (JSON)</button>
       </div>
@@ -442,10 +399,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 
   <div id="pane3" hidden>
     <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">إنشاء حساب حلقة جديد</h2>
-        <button class="btn s sm" onclick="logout()">تسجيل خروج المتابِع</button>
-      </div>
+      <h2 class="card-title" style="margin-bottom:8px">إنشاء حساب حلقة جديد</h2>
       <p class="m">أضف اسم الحلقة ليصدر النظام لها كلمة مرور مؤقتة ورسالة دعوة جاهزة للإرسال عبر واتساب.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <input id="newH" placeholder="اكتب اسم الحلقة الجديدة (مثلًا: حلقة النور)" style="flex:1;min-width:220px" onkeydown="if(event.key==='Enter')createAcc()">
@@ -455,8 +409,8 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
     </div>
 
     <div class="card">
-      <h2 class="card-title" style="margin-bottom:8px">حسابات الحلقات المسجّلة</h2>
-      <p class="m">يمكنك تصفير كلمة مرور أي أستاذ عند نسيانها، أو إيقاف صفحته مؤقتًا، أو إعادة تفعيلها.</p>
+      <h2 class="card-title" style="margin-bottom:8px">إدارة الحلقات وكلمات المرور والبيانات</h2>
+      <p class="m">يمكنك تصفير كلمة المرور، إيقاف الصفحة مؤقتًا، أو <b>حذف الحلقة كاملة مع كافة تقاريرها وبياناتها</b>.</p>
       <div id="accList"></div>
     </div>
   </div>
@@ -495,16 +449,96 @@ const avgAtt=rs=>{
   return {pct:Math.round(sumPr*100/sumTc), avgPr:Math.round(sumPr/list.length), avgAb:Math.round(sumAb/list.length), avgTc:Math.round(sumTc/list.length)};
 };
 
-function cp(id){
-  const e=$(id); e.focus(); e.select();
-  try{document.execCommand('copy')}catch{}
-  try{navigator.clipboard.writeText(e.value)}catch{}
+function cp(id){const e=$(id); e.focus(); e.select(); try{document.execCommand('copy')}catch{} try{navigator.clipboard.writeText(e.value)}catch{}}
+function setTab(n){[1,2,3].forEach(i=>{$('pane'+i).hidden=(i!==n);$('tb'+i).classList.toggle('active',i===n)})}
+
+/* ===== رسوم بيانية SVG ===== */
+function svgCompareBars(rows){
+  if(!rows.length) return '';
+  const rowH=44, topPad=10, leftPad=120, rightPad=45, chartW=620, barArea=chartW-leftPad-rightPad;
+  const h=topPad + rows.length*rowH + 16;
+  const bars=rows.map((r,idx)=>{
+    const y=topPad+idx*rowH;
+    const wExec=Math.round((r.a/100)*barArea);
+    const attP=r.at?r.at.pct:0;
+    const wAtt=Math.round((attP/100)*barArea);
+    return `
+      <text x="${chartW-8}" y="${y+16}" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">${E(r.h.slice(0,18))}</text>
+      <rect x="${chartW-leftPad-barArea}" y="${y+3}" width="${barArea}" height="12" rx="6" fill="var(--border)" opacity="0.45"/>
+      <rect x="${chartW-leftPad-wExec}" y="${y+3}" width="${wExec}" height="12" rx="6" fill="#0f4c3a"/>
+      <text x="${chartW-leftPad-wExec-6}" y="${y+13}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f4c3a">${r.a}%</text>
+      <rect x="${chartW-leftPad-barArea}" y="${y+19}" width="${barArea}" height="10" rx="5" fill="var(--border)" opacity="0.35"/>
+      <rect x="${chartW-leftPad-wAtt}" y="${y+19}" width="${wAtt}" height="10" rx="5" fill="#c89b3c"/>
+      <text x="${chartW-leftPad-wAtt-6}" y="${y+28}" text-anchor="end" font-size="11" font-weight="700" fill="#b87514">${r.at?attP+'%':'-'}</text>
+    `;
+  }).join('');
+  return `<div class="chart-box">
+    <div class="chart-head">
+      <span class="chart-title">مقارنة أداء الحلقات (التنفيذ مقابل الحضور)</span>
+      <span class="legend"><span><i style="background:#0f4c3a"></i>التنفيذ %</span><span><i style="background:#c89b3c"></i>الحضور %</span></span>
+    </div>
+    <svg viewBox="0 0 ${chartW} ${h}" style="width:100%;min-width:420px;height:auto;display:block">${bars}</svg>
+  </div>`;
 }
-function setTab(n){
-  [1,2,3].forEach(i=>{
-    $('pane'+i).hidden=(i!==n);
-    $('tb'+i).classList.toggle('active',i===n);
-  });
+
+function svgTimeline(points, title){
+  if(!points.length) return '';
+  const W=620, H=210, padL=40, padR=24, padT=20, padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const xAt=i=>points.length===1 ? padL+plotW/2 : padL + (i*(plotW/(points.length-1)));
+  const yAt=v=>padT + plotH - (v/100)*plotH;
+
+  const grid=[0,25,50,75,100].map(v=>{
+    const y=yAt(v);
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3"/>
+            <text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}%</text>`;
+  }).join('');
+
+  const execPts=points.map((p,i)=>`${xAt(i)},${yAt(p.exec)}`).join(' ');
+  const attValid=points.map((p,i)=>p.att!=null?{x:xAt(i),y:yAt(p.att),v:p.att}:null).filter(Boolean);
+  const attPts=attValid.map(p=>`${p.x},${p.y}`).join(' ');
+
+  const dotsExec=points.map((p,i)=>`
+    <circle cx="${xAt(i)}" cy="${yAt(p.exec)}" r="5" fill="#0f4c3a" stroke="#fff" stroke-width="2"/>
+    <text x="${xAt(i)}" y="${yAt(p.exec)-10}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f4c3a">${p.exec}%</text>
+    <text x="${xAt(i)}" y="${H-10}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${E(p.label)}</text>
+  `).join('');
+
+  const dotsAtt=attValid.map(p=>`
+    <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#c89b3c" stroke="#fff" stroke-width="1.8"/>
+  `).join('');
+
+  return `<div class="chart-box">
+    <div class="chart-head">
+      <span class="chart-title">${E(title)}</span>
+      <span class="legend"><span><i style="background:#0f4c3a"></i>مسار التنفيذ</span><span><i style="background:#c89b3c"></i>مسار الحضور</span></span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:420px;height:auto;display:block">
+      ${grid}
+      ${points.length>1?`<polyline fill="none" stroke="#0f4c3a" stroke-width="3" points="${execPts}"/>`:''}
+      ${attValid.length>1?`<polyline fill="none" stroke="#c89b3c" stroke-width="2.5" stroke-dasharray="5,3" points="${attPts}"/>`:''}
+      ${dotsAtt}${dotsExec}
+    </svg>
+  </div>`;
+}
+
+function buildHalaqaRecs(a, pa, at, obs, its){
+  const recs=[];
+  if(a>=85) recs.push('أداء متميز في تنفيذ البنود؛ يُوصى بتوثيق تجربة الحلقة ومشاركة أبرز ممارساتها مع بقية الأساتذة.');
+  else if(a>=65) recs.push('مستوى التنفيذ جيد وقابل للارتقاء؛ التركيز على البند الأقل التزامًا سيرفع المتوسط فوق 85%.');
+  else recs.push('مستوى التنفيذ يحتاج إلى تدخّل مساند؛ يُوصى بجلسة مراجعة قصيرة لتبسيط البنود الأسبوعية ومعالجة العوائق.');
+
+  if(pa!=null){
+    if(a-pa>=8) recs.push('تقدّم ملحوظ عن الشهر السابق (+'+(a-pa)+'%)؛ استثمر هذا الزخم بتعزيز الثناء والتحفيز.');
+    else if(pa-a>=8) recs.push('تراجع واضح عن الشهر السابق ('+(a-pa)+'%)؛ يُنصح بمراجعة سبب التراجع مبكرًا قبل اتساع الفجوة.');
+  }
+  if(at){
+    if(at.pct<75) recs.push('نسبة الحضور ('+at.pct+'%) دون المستهدف؛ يُوصى بتفعيل التواصل الشخصي مع المتغيبين قبل موعد الحلقة.');
+    else if(at.pct>=90) recs.push('انضباط عالٍ في الحضور ('+at.pct+'%) يعكس جاذبية الحلقة وترابط أفرادها.');
+  }
+  if(its.length>1 && its[its.length-1][1]<70) recs.push('البند الأحوج للتحسين هذا الشهر هو: «'+its[its.length-1][0]+'» ('+its[its.length-1][1]+'%).');
+  if(obs) recs.push('العائق المتكرر: «'+obs+'»؛ يُقترح وضع إجراء عملي محدد لتخفيف أثره في الأسبوع القادم.');
+  return recs;
 }
 
 /* ===== مصادقة الأستاذ وواجهته ===== */
@@ -517,31 +551,20 @@ function showTeacherScreen(which){
   $('changePassBox').hidden = (which !== 'change');
   $('teacher').hidden = (which !== 'app');
 }
-function tLogout(){
-  LS.s('t_token',''); TKEY='';
-  showTeacherScreen('login');
-  $('tlP').value=''; $('tlMsg').innerHTML='';
-}
+function tLogout(){LS.s('t_token',''); TKEY=''; showTeacherScreen('login'); $('tlP').value=''; $('tlMsg').innerHTML=''}
 async function tLogin(){
   const h=$('tlH').value.trim(), password=$('tlP').value.trim();
   if(!h||!password){$('tlMsg').innerHTML='<div class="msg r">يرجى إدخال اسم الحلقة وكلمة المرور.</div>';return}
-  $('tlBtn').disabled=true;
-  $('tlMsg').innerHTML='<div class="msg n">جارٍ التحقق...</div>';
+  $('tlBtn').disabled=true; $('tlMsg').innerHTML='<div class="msg n">جارٍ التحقق...</div>';
   try{
     const res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({h,password})});
     const data=await res.json();
     if(!res.ok){$('tlMsg').innerHTML='<div class="msg r">'+E(data.error||'فشل الدخول')+'</div>';return}
-    TKEY=data.token; LS.s('t_token',TKEY);
-    T.h=data.h; LS.s('t',T);
-    if(data.mustChange){
-      $('cpName').textContent=data.h;
-      showTeacherScreen('change');
-    }else{
-      openTeacherApp(data.h);
-    }
-  }catch{
-    $('tlMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>';
-  }finally{$('tlBtn').disabled=false}
+    TKEY=data.token; LS.s('t_token',TKEY); T.h=data.h; LS.s('t',T);
+    if(data.mustChange){$('cpName').textContent=data.h; showTeacherScreen('change')}
+    else{openTeacherApp(data.h)}
+  }catch{$('tlMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>'}
+  finally{$('tlBtn').disabled=false}
 }
 async function doChangePass(){
   const p1=$('cp1').value.trim(), p2=$('cp2').value.trim();
@@ -552,151 +575,76 @@ async function doChangePass(){
     const res=await fetch(API+'/auth/change-password',{method:'POST',headers:{'Content-Type':'application/json','X-Teacher-Token':TKEY},body:JSON.stringify({newPassword:p1})});
     const data=await res.json();
     if(!res.ok){$('cpMsg').innerHTML='<div class="msg r">'+E(data.error||'تعذّر الحفظ')+'</div>';return}
-    TKEY=data.token; LS.s('t_token',TKEY);
-    openTeacherApp(data.h);
-  }catch{
-    $('cpMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>';
-  }finally{$('cpBtn').disabled=false}
+    TKEY=data.token; LS.s('t_token',TKEY); openTeacherApp(data.h);
+  }catch{$('cpMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>'}
+  finally{$('cpBtn').disabled=false}
 }
-function openTeacherApp(hName){
-  T.h=hName; LS.s('t',T);
-  showTeacherScreen('app');
-  fill(); ri();
-  retry();
-}
-
+function openTeacherApp(hName){T.h=hName; LS.s('t',T); showTeacherScreen('app'); fill(); ri(); retry()}
 function tmsg(t,c){$('tm').innerHTML='<div class="msg '+c+'">'+t+'</div>'}
 function updateLive(){
-  const p=pc(T.i.filter(x=>x[0].trim()));
-  const c=cl(p);
-  $('livePct').textContent=p+'%';
-  $('livePct').className='live-pct '+c;
-  $('liveBar').style.width=p+'%';
-  $('liveBar').className=c;
-
+  const p=pc(T.i.filter(x=>x[0].trim())), c=cl(p);
+  $('livePct').textContent=p+'%'; $('livePct').className='live-pct '+c;
+  $('liveBar').style.width=p+'%'; $('liveBar').className=c;
   const tc=+$('tc').value||0, prRaw=+$('pr').value||0;
   if(tc>0 && $('pr').value!==''){
-    const pr=Math.min(tc, Math.max(0, prRaw));
-    const ab=tc-pr, pct=Math.round(pr*100/tc);
-    $('sPr').textContent=pr+' من '+tc;
-    $('sAb').textContent=ab;
-    $('sPc').textContent=pct+'%';
-    $('sPc').className=cl(pct);
-  }else{
-    $('sPr').textContent='-'; $('sAb').textContent='-'; $('sPc').textContent='-'; $('sPc').className='n';
-  }
+    const pr=Math.min(tc, Math.max(0, prRaw)), ab=tc-pr, pct=Math.round(pr*100/tc);
+    $('sPr').textContent=pr+' من '+tc; $('sAb').textContent=ab; $('sPc').textContent=pct+'%'; $('sPc').className=cl(pct);
+  }else{$('sPr').textContent='-'; $('sAb').textContent='-'; $('sPc').textContent='-'; $('sPc').className='n'}
 }
 function sv(){
-  T.w=+$('w').value||1; T.dt=$('dt').value||todayISO();
-  T.tc=$('tc').value; T.pr=$('pr').value;
+  T.w=+$('w').value||1; T.dt=$('dt').value||todayISO(); T.tc=$('tc').value; T.pr=$('pr').value;
   if(T.tc!=='' && T.pr!=='' && +T.pr > +T.tc){ T.pr=T.tc; $('pr').value=T.tc; }
-  T.o=+$('o').value; T.n=$('n').value; T.x=$('x').value; T.s=$('s').checked?1:0;
-  LS.s('t',T); updateLive();
+  T.o=+$('o').value; T.n=$('n').value; T.x=$('x').value; T.s=$('s').checked?1:0; LS.s('t',T); updateLive();
 }
 function ri(){
-  if(!T.i.length){
-    $('items').innerHTML='<div class="m" style="text-align:center;padding:18px;border:1.5px dashed var(--border);border-radius:12px">لا توجد بنود بعد؛ اضغط «+ إضافة بند» أو اختر من البنود المقترحة بالأسفل.</div>';
-    updateLive(); return;
-  }
+  if(!T.i.length){$('items').innerHTML='<div class="m" style="text-align:center;padding:18px;border:1.5px dashed var(--border);border-radius:12px">لا توجد بنود بعد؛ اضغط «+ إضافة بند» أو اختر من البنود المقترحة.</div>';updateLive();return}
   $('items').innerHTML=T.i.map((x,k)=>`
     <div class="item-card">
-      <div class="item-top">
-        <input value="${E(x[0])}" placeholder="اكتب بند المتابعة..." oninput="T.i[${k}][0]=this.value;sv()">
-        <button class="x-btn" onclick="del(${k})" aria-label="حذف">✕</button>
-      </div>
-      <div class="item-bot">
-        <input type="date" value="${/^\d{4}-\d{2}-\d{2}$/.test(x[1])?x[1]:''}" title="تاريخ تنفيذ البند" onchange="T.i[${k}][1]=this.value;sv()">
-        <button class="st-btn st-${x[2]}" onclick="cyc(${k})">${IC[x[2]]} ${ST[x[2]]}</button>
-      </div>
+      <div class="item-top"><input value="${E(x[0])}" placeholder="اكتب بند المتابعة..." oninput="T.i[${k}][0]=this.value;sv()"><button class="x-btn" onclick="del(${k})">✕</button></div>
+      <div class="item-bot"><input type="date" value="${/^\d{4}-\d{2}-\d{2}$/.test(x[1])?x[1]:''}" onchange="T.i[${k}][1]=this.value;sv()"><button class="st-btn st-${x[2]}" onclick="cyc(${k})">${IC[x[2]]} ${ST[x[2]]}</button></div>
     </div>`).join('');
   updateLive();
 }
 function add(t){T.i.push([t||'',todayISO(),0]);ri();sv()}
 function del(k){T.i.splice(k,1);ri();sv()}
 function cyc(k){T.i[k][2]=(T.i[k][2]+1)%3;ri();sv()}
-function pack(){
-  const tc=+T.tc||0, pr=T.pr!==''?Math.min(tc,Math.max(0,+T.pr||0)):0;
-  return{w:T.w,dt:T.dt||todayISO(),tc,pr,i:T.i.filter(x=>x[0].trim()),o:T.o?OB[T.o]:'',n:T.n.trim(),s:T.s,x:T.x.trim()};
-}
+function pack(){const tc=+T.tc||0, pr=T.pr!==''?Math.min(tc,Math.max(0,+T.pr||0)):0; return{w:T.w,dt:T.dt||todayISO(),tc,pr,i:T.i.filter(x=>x[0].trim()),o:T.o?OB[T.o]:'',n:T.n.trim(),s:T.s,x:T.x.trim()}}
 async function postReport(r){
   const res=await fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json','X-Teacher-Token':TKEY},body:JSON.stringify(r)});
   const data=await res.json().catch(()=>({}));
-  if(res.status===401||res.status===403){
-    alert(data.error||'انتهت جلستك أو تم إيقاف الحساب.');
-    tLogout();
-    throw new Error('auth');
-  }
+  if(res.status===401||res.status===403){alert(data.error||'انتهت جلستك أو تم إيقاف الحساب.');tLogout();throw new Error('auth')}
   if(!res.ok) throw new Error(data.error||'failed');
   return data;
 }
 async function send(){
-  const r=pack();
-  if(!r.i.length){tmsg('يرجى إضافة بند واحد على الأقل قبل الإرسال.','r');return}
-  if(!navigator.onLine){LS.s('p',r);tmsg('لا يوجد اتصال بالإنترنت حاليًا. حُفظ تقريرك وسيُرسل تلقائيًا فور عودة الاتصال.','y');return}
-  $('sendBtn').disabled=true;
-  tmsg('جارٍ إرسال التقرير...','n');
-  try{
-    await postReport(r);
-    LS.s('p',null);
-    tmsg('تم إرسال تقريرك بنجاح إلى المتابِع، بارك الله في جهودك.','g');
-  }catch(e){
-    if(e.message!=='auth'){
-      LS.s('p',r);
-      tmsg('تعذّر الإرسال حاليًا. حُفظ تقريرك في جهازك وسيُعاد إرساله تلقائيًا.','r');
-    }
-  }finally{$('sendBtn').disabled=false}
+  const r=pack(); if(!r.i.length){tmsg('يرجى إضافة بند واحد على الأقل.','r');return}
+  if(!navigator.onLine){LS.s('p',r);tmsg('لا يوجد اتصال؛ حُفظ التقرير وسيُرسل تلقائيًا عند عودة الإنترنت.','y');return}
+  $('sendBtn').disabled=true; tmsg('جارٍ إرسال التقرير...','n');
+  try{await postReport(r);LS.s('p',null);tmsg('تم إرسال تقريرك بنجاح إلى المتابِع، بارك الله في جهودك.','g')}
+  catch(e){if(e.message!=='auth'){LS.s('p',r);tmsg('تعذّر الإرسال؛ حُفظ التقرير وسيُعاد إرساله تلقائيًا.','r')}}
+  finally{$('sendBtn').disabled=false}
 }
-function retry(){
-  const p=LS.g('p',null);
-  if(p&&TKEY&&navigator.onLine){
-    postReport(p).then(()=>{LS.s('p',null);tmsg('تم إرسال تقريرك المحفوظ تلقائيًا.','g')}).catch(()=>{});
-  }
-}
-function nw(){
-  T.w=T.w>=5?1:T.w+1; T.dt=todayISO(); T.pr='';
-  T.i.forEach(x=>{x[2]=0;x[1]=todayISO()});
-  T.o=0; T.n=''; T.x=''; T.s=0;
-  fill(); ri(); sv(); $('tm').innerHTML='';
-}
-function fill(){
-  $('h').value=T.h; $('w').value=T.w; $('dt').value=T.dt||todayISO();
-  $('tc').value=T.tc??''; $('pr').value=T.pr??'';
-  $('o').value=T.o; $('n').value=T.n; $('x').value=T.x; $('s').checked=!!T.s;
-}
+function retry(){const p=LS.g('p',null);if(p&&TKEY&&navigator.onLine)postReport(p).then(()=>{LS.s('p',null);tmsg('تم إرسال تقريرك المحفوظ تلقائيًا.','g')}).catch(()=>{})}
+function nw(){T.w=T.w>=5?1:T.w+1;T.dt=todayISO();T.pr='';T.i.forEach(x=>{x[2]=0;x[1]=todayISO()});T.o=0;T.n='';T.x='';T.s=0;fill();ri();sv();$('tm').innerHTML=''}
+function fill(){$('h').value=T.h;$('w').value=T.w;$('dt').value=T.dt||todayISO();$('tc').value=T.tc??'';$('pr').value=T.pr??'';$('o').value=T.o;$('n').value=T.n;$('x').value=T.x;$('s').checked=!!T.s}
 async function initT(){
   $('o').innerHTML=OB.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
   $('w').innerHTML=[1,2,3,4,5].map(i=>`<option value="${i}">الأسبوع ${i}</option>`).join('');
   $('sug').innerHTML=SG.map(s=>`<button class="chip" onclick="add('${s}')">+ ${s}</button>`).join('');
   addEventListener('online',retry);
-
-  fetch(API+'/names').then(r=>r.json()).then(a=>{
-    if(Array.isArray(a)) $('hl').innerHTML=a.map(n=>`<option value="${E(n)}">`).join('');
-  }).catch(()=>{});
-
-  if(!TKEY){ showTeacherScreen('login'); return; }
+  fetch(API+'/names').then(r=>r.json()).then(a=>{if(Array.isArray(a))$('hl').innerHTML=a.map(n=>`<option value="${E(n)}">`).join('')}).catch(()=>{});
+  if(!TKEY){showTeacherScreen('login');return}
   try{
     const res=await fetch(API+'/auth/me',{headers:{'X-Teacher-Token':TKEY}});
     const data=await res.json();
-    if(!res.ok){
-      LS.s('t_token',''); TKEY='';
-      showTeacherScreen('login');
-      if(data.error) $('tlMsg').innerHTML='<div class="msg r">'+E(data.error)+'</div>';
-      return;
-    }
-    if(data.mustChange){
-      $('cpName').textContent=data.h;
-      showTeacherScreen('change');
-    }else{
-      openTeacherApp(data.h);
-    }
-  }catch{
-    if(T.h) openTeacherApp(T.h);
-    else showTeacherScreen('login');
-  }
+    if(!res.ok){LS.s('t_token','');TKEY='';showTeacherScreen('login');if(data.error)$('tlMsg').innerHTML='<div class="msg r">'+E(data.error)+'</div>';return}
+    if(data.mustChange){$('cpName').textContent=data.h;showTeacherScreen('change')}else{openTeacherApp(data.h)}
+  }catch{if(T.h)openTeacherApp(T.h);else showTeacherScreen('login')}
 }
 
-/* ===== لوحة المتابِع ===== */
-try{localStorage.removeItem('admin_key')}catch{} let D=[], ACCS=[], N=[], AKEY=sessionStorage.getItem('admin_key')||'';
+/* ===== لوحة المتابِع (جلسة آمنة في sessionStorage) ===== */
+try{localStorage.removeItem('admin_key')}catch{}
+let D=[], ACCS=[], N=[], AKEY=sessionStorage.getItem('admin_key')||'';
 const ml=m=>new Date(Math.floor(m/100),m%100-1,1).toLocaleDateString('ar',{month:'long',year:'numeric'});
 const rsOf=(h,m)=>D.filter(r=>r.h===h&&r.m===m).sort((a,b)=>a.w-b.w);
 const av=rs=>rs.length?Math.round(rs.reduce((s,r)=>s+pc(r.i),0)/rs.length):0;
@@ -707,12 +655,11 @@ const topObs=rs=>{const o={};rs.forEach(r=>{if(r.o)o[r.o]=(o[r.o]||0)+1});return
 const activeNames=()=>ACCS.filter(a=>!a.disabled).map(a=>a.h);
 
 async function doLogin(){
-  AKEY=$('keyIn').value.trim();
-  if(!AKEY) return;
+  AKEY=$('keyIn').value.trim(); if(!AKEY) return;
   sessionStorage.setItem('admin_key',AKEY);
   const ok=await load();
   if(ok){$('loginBox').hidden=true;$('owner').hidden=false;$('adminLogoutTop').hidden=false}
-  else{$('lmsg').innerHTML='<div class="msg r">الرمز السري غير صحيح أو تعذّر الاتصال بالخادم.</div>'}
+  else{sessionStorage.removeItem('admin_key');$('lmsg').innerHTML='<div class="msg r">الرمز السري غير صحيح أو تعذّر الاتصال بالخادم.</div>'}
 }
 function logout(){try{sessionStorage.removeItem('admin_key');localStorage.removeItem('admin_key')}catch{}AKEY='';location.reload()}
 
@@ -722,81 +669,67 @@ async function load(){
     const res=await fetch(API+'/all',{headers:{'X-Admin-Key':AKEY}});
     if(!res.ok) return false;
     const data=await res.json();
-    D=data.reports||[];
-    ACCS=data.accounts||[];
+    D=data.reports||[]; ACCS=data.accounts||[];
     const ms=[...new Set(D.map(r=>r.m))].sort((a,b)=>b-a), c=$('mo').value;
     $('mo').innerHTML=ms.length?ms.map(m=>`<option value="${m}">${ml(m)}</option>`).join(''):'<option value="">لا توجد أشهر بعد</option>';
     if(ms.includes(+c)) $('mo').value=c;
     $('info').textContent='إجمالي التقارير المحفوظة: '+D.length+' تقريرًا · عدد الحسابات المسجّلة: '+ACCS.length;
-    dash(); renderAccounts();
-    return true;
-  }catch{
-    $('info').textContent='تعذّر جلب البيانات.';
-    return false;
-  }
+    dash(); renderAccounts(); return true;
+  }catch{$('info').textContent='تعذّر جلب البيانات.';return false}
 }
 
-/* ===== إدارة حسابات الأساتذة وكلمات المرور ===== */
 function showCredCard(h, tempPass, isReset){
   const invite = `السلام عليكم أستاذ حلقة (${h})،\n${isReset?'تم تصفير كلمة المرور الخاصة بك في منصة متابعة الحلقات.':'تم تفعيل حسابك في منصة متابعة الحلقات.'}\n\nالرابط: ${SITE_URL}\nاسم الحلقة: ${h}\nكلمة المرور المؤقتة: ${tempPass}\n\n(ملاحظة: سيطلب منك النظام تغيير الكلمة المؤقتة فور الدخول).`;
-  $('credBox').innerHTML=`
-    <div class="cred-card">
-      <div style="font-weight:800;color:var(--primary)">${isReset?'تم إصدار كلمة مرور مؤقتة جديدة':'تم إنشاء الحساب بنجاح'}: ${E(h)}</div>
-      <div class="cred-code">${E(tempPass)}</div>
-      <textarea id="invTxt" rows="6" readonly style="margin-top:8px">${E(invite)}</textarea>
-      <div class="acts">
-        <button class="btn s sm" onclick="cp('invTxt')">نسخ رسالة الدعوة</button>
-        <a class="btn sm" target="_blank" href="${wa(invite)}">إرسال للأستاذ عبر واتساب</a>
-      </div>
-    </div>`;
+  $('credBox').innerHTML=`<div class="cred-card">
+    <div style="font-weight:800;color:var(--primary)">${isReset?'تم إصدار كلمة مرور مؤقتة جديدة':'تم إنشاء الحساب بنجاح'}: ${E(h)}</div>
+    <div class="cred-code">${E(tempPass)}</div>
+    <textarea id="invTxt" rows="6" readonly style="margin-top:8px">${E(invite)}</textarea>
+    <div class="acts"><button class="btn s sm" onclick="cp('invTxt')">نسخ رسالة الدعوة</button><a class="btn sm" target="_blank" href="${wa(invite)}">إرسال عبر واتساب</a></div>
+  </div>`;
 }
 async function createAcc(){
-  const h=$('newH').value.trim();
-  if(!h) return;
+  const h=$('newH').value.trim(); if(!h) return;
   const res=await fetch(API+'/admin/accounts/create',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h})});
   const data=await res.json();
   if(!res.ok){alert(data.error||'تعذّر الإنشاء');return}
-  $('newH').value='';
-  showCredCard(data.h, data.tempPassword, false);
-  load();
+  $('newH').value=''; showCredCard(data.h, data.tempPassword, false); load();
 }
 async function resetAcc(h){
   if(!confirm('تصفير كلمة المرور لحلقة «'+h+'» وإصدار كلمة مؤقتة جديدة؟')) return;
   const res=await fetch(API+'/admin/accounts/reset',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h})});
   const data=await res.json();
   if(!res.ok){alert(data.error||'تعذّر التصفير');return}
-  showCredCard(data.h, data.tempPassword, true);
-  load();
+  showCredCard(data.h, data.tempPassword, true); load();
 }
 async function toggleAcc(h, disable){
   const res=await fetch(API+'/admin/accounts/toggle',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h,disabled:disable})});
   if(!res.ok){alert('تعذّر تحديث الحالة');return}
   load();
 }
-async function deleteAcc(h){
-  if(!confirm('حذف حساب حلقة «'+h+'» نهائيًا؟ (التقارير السابقة ستبقى محفوظة في الأرشيف)')) return;
-  await fetch(API+'/admin/accounts/delete',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h})});
+async function deleteAcc(h, wipeReports){
+  const msg = wipeReports
+    ? 'تحذير نهائي: سيتم حذف حلقة «'+h+'» مع مسح كافة تقاريرها وبياناتها من قاعدة البيانات نهائيًا. هل أنت متأكد؟'
+    : 'حذف حساب حلقة «'+h+'» فقط مع إبقاء تقاريرها السابقة في الأرشيف؟';
+  if(!confirm(msg)) return;
+  const res=await fetch(API+'/admin/accounts/delete',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h,wipeReports})});
+  const data=await res.json().catch(()=>({}));
+  if(res.ok && wipeReports) alert('تم حذف الحلقة ومسح '+(data.deletedReports||0)+' تقريرًا مرتبطًا بها.');
+  $('rep').innerHTML='';
   load();
 }
 function renderAccounts(){
-  if(!ACCS.length){
-    $('accList').innerHTML='<p class="m">لا توجد حسابات مسجّلة بعد. أضف أول حلقة من الأعلى.</p>';
-    return;
-  }
+  if(!ACCS.length){$('accList').innerHTML='<p class="m">لا توجد حسابات مسجّلة بعد.</p>';return}
   $('accList').innerHTML=ACCS.map(a=>{
-    const badge = a.disabled
-      ? '<span class="pill r">موقوف</span>'
-      : a.mustChange
-        ? '<span class="pill y">بانتظار تغيير الكلمة المؤقتة</span>'
-        : '<span class="pill g">نشط</span>';
+    const badge = a.disabled ? '<span class="pill r">موقوف</span>' : a.mustChange ? '<span class="pill y">بانتظار تغيير الكلمة</span>' : '<span class="pill g">نشط</span>';
+    const repCount = D.filter(r=>r.h===a.h).length;
     const safeH = E(a.h).replace(/'/g,"\\'");
     return `<div class="rw">
       <div class="top-row">
-        <div><b>${E(a.h)}</b> ${badge}</div>
+        <div><b>${E(a.h)}</b> ${badge} <span class="m" style="margin:0 6px">(${repCount} تقرير)</span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn s sm" onclick="resetAcc('${safeH}')">تصفير الكلمة</button>
-          <button class="btn ${a.disabled?'':'danger'} sm" onclick="toggleAcc('${safeH}',${!a.disabled})">${a.disabled?'إعادة تفعيل':'إيقاف الصفحة'}</button>
-          <button class="btn s sm" onclick="deleteAcc('${safeH}')">حذف</button>
+          <button class="btn ${a.disabled?'':'s'} sm" onclick="toggleAcc('${safeH}',${!a.disabled})">${a.disabled?'إعادة تفعيل':'إيقاف الصفحة'}</button>
+          <button class="btn danger sm" onclick="deleteAcc('${safeH}',true)">حذف كامل مع التقارير</button>
         </div>
       </div>
     </div>`;
@@ -804,29 +737,20 @@ function renderAccounts(){
 }
 
 function renderKPIs(m){
-  const all=m?D.filter(r=>r.m===m):[];
-  const hs=[...new Set(all.map(r=>r.h))];
+  const all=m?D.filter(r=>r.m===m):[], hs=[...new Set(all.map(r=>r.h))];
   const avgAll=hs.length?Math.round(hs.reduce((s,h)=>s+av(rsOf(h,m)),0)/hs.length):0;
-  const attAll=avgAtt(all);
-  const pm=m?prevM(m):0;
-  const pAll=pm?D.filter(r=>r.m===pm):[];
-  const ph=[...new Set(pAll.map(r=>r.h))];
-  const pAvg=ph.length?Math.round(ph.reduce((s,h)=>s+av(rsOf(h,pm)),0)/ph.length):null;
-  const diff=pAvg!=null?avgAll-pAvg:null;
-  const supCount=hs.filter(h=>rsOf(h,m).some(r=>r.s)).length;
-  const totalExp=activeNames().length||hs.length;
-
+  const attAll=avgAtt(all), pm=m?prevM(m):0, pAll=pm?D.filter(r=>r.m===pm):[], ph=[...new Set(pAll.map(r=>r.h))];
+  const pAvg=ph.length?Math.round(ph.reduce((s,h)=>s+av(rsOf(h,pm)),0)/ph.length):null, diff=pAvg!=null?avgAll-pAvg:null;
+  const supCount=hs.filter(h=>rsOf(h,m).some(r=>r.s)).length, totalExp=activeNames().length||hs.length;
   $('kpis').innerHTML=`
     <div class="kpi"><div class="kpi-label">متوسط التنفيذ</div><div class="kpi-val ${cl(avgAll)}">${avgAll}%</div><div class="kpi-sub">${diff==null?'الشهر الحالي':'<b class="'+dc(diff)+'">'+dl(diff)+'</b>'}</div></div>
     <div class="kpi gold"><div class="kpi-label">متوسط الحضور</div><div class="kpi-val ${attAll?cl(attAll.pct):'n'}">${attAll?attAll.pct+'%':'-'}</div><div class="kpi-sub">${attAll?'غياب: '+(100-attAll.pct)+'%':'لم يُسجَّل بعد'}</div></div>
     <div class="kpi"><div class="kpi-label">الحلقات المرسِلة</div><div class="kpi-val">${hs.length}${totalExp?' / '+totalExp:''}</div><div class="kpi-sub">${all.length} تقرير مستلم</div></div>
-    <div class="kpi ${supCount?'red':''}"><div class="kpi-label">طلبات الدعم</div><div class="kpi-val ${supCount?'r':'g'}">${supCount}</div><div class="kpi-sub">${supCount?'تحتاج تواصلًا':'لا توجد طلبات'}</div></div>
-  `;
+    <div class="kpi ${supCount?'red':''}"><div class="kpi-label">طلبات الدعم</div><div class="kpi-val ${supCount?'r':'g'}">${supCount}</div><div class="kpi-sub">${supCount?'تحتاج تواصلًا':'لا توجد طلبات'}</div></div>`;
 }
 
 function dash(){
-  const m=+$('mo').value;
-  renderKPIs(m);
+  const m=+$('mo').value; renderKPIs(m);
   if(!m){$('dash').innerHTML='<p class="m" style="text-align:center;padding:24px">لا توجد تقارير مستلمة بعد.</p>';return}
   const pm=prevM(m);
   N=[...new Set([...activeNames(),...D.filter(r=>r.m===m).map(r=>r.h)])];
@@ -836,17 +760,13 @@ function dash(){
     const a=av(rs), pr=pm?rsOf(h,pm):[], d=pr.length?a-av(pr):null, at=avgAtt(rs);
     return `<div class="rw">
       <div class="top-row">
-        <div>
-          <b>${E(h)}</b>
-          ${rs.some(r=>r.s)?'<span class="pill r">طلب دعمًا</span>':''}
-          ${at?`<span class="pill ${cl(at.pct)}">الحضور ${at.pct}% (${at.avgPr}/${at.avgTc})</span>`:''}
-        </div>
+        <div><b>${E(h)}</b> ${rs.some(r=>r.s)?'<span class="pill r">طلب دعمًا</span>':''} ${at?`<span class="pill ${cl(at.pct)}">الحضور ${at.pct}% (${at.avgPr}/${at.avgTc})</span>`:''}</div>
         <b class="${cl(a)}" style="font-size:19px">${a}%</b>
       </div>
       <div class="bar"><i class="${cl(a)}" style="width:${a}%"></i></div>
       <div class="top-row" style="margin-top:8px">
         <span class="m" style="margin:0">${rs.length} تقارير${d==null?'':' · <b class="'+dc(d)+'">'+dl(d)+'</b>'}</span>
-        <button class="btn s sm" onclick="mo(${k})">التقرير والتغذية الراجعة</button>
+        <button class="btn s sm" onclick="mo(${k})">التقرير التحليلي والخط الزمني</button>
       </div>
     </div>`;
   }).join('')||'<p class="m">لا توجد حلقات.</p>';
@@ -867,22 +787,22 @@ function mo(k){
   const m=+$('mo').value, h=N[k], rs=rsOf(h,m), pm=prevM(m), pr=pm?rsOf(h,pm):[], a=av(rs), pa=pr.length?av(pr):null, at=avgAtt(rs), it={};
   rs.forEach(r=>r.i.forEach(x=>{const q=x[0].trim();(it[q]=it[q]||[]).push(x[2])}));
   const its=Object.entries(it).map(e=>[e[0],Math.round(e[1].reduce((s,v)=>s+v,0)*50/e[1].length)]).sort((x,y)=>y[1]-x[1]);
-  const t=fbk(h,rs,a,pa,its,at);
+  const obs=topObs(rs), t=fbk(h,rs,a,pa,its,at);
+  const recs=buildHalaqaRecs(a,pa,at,obs,its);
+
+  // الخط الزمني لتطور الحلقة عبر كل تقاريرها التاريخية (مرتبة زمنيًا)
+  const hist=D.filter(r=>r.h===h).sort((x,y)=>(x.m-y.m)||(x.w-y.w)).slice(-10);
+  const tlPts=hist.map(r=>{const ra=attOf(r); return {label:(r.m%100)+'/أ'+r.w, exec:pc(r.i), att:ra?ra.pct:null}});
+
   $('rep').innerHTML=`<div class="card">
-    <div class="card-head"><h2 class="card-title">التقرير الشهري: ${E(h)}</h2><span class="pill g">${ml(m)}</span></div>
+    <div class="card-head"><h2 class="card-title">التقرير التحليلي الشهري: ${E(h)}</h2><span class="pill g">${ml(m)}</span></div>
     <div class="big ${cl(a)}">${a}%</div>
     <p class="m">متوسط التنفيذ (${rs.length} تقارير)${at?' · متوسط الحضور: <b class="'+cl(at.pct)+'">'+at.pct+'%</b> ('+at.avgPr+'/'+at.avgTc+')':''}${pa!=null?' · الشهر السابق '+pa+'% · <b class="'+dc(a-pa)+'">'+dl(a-pa)+'</b>':''}</p>
+    ${svgTimeline(tlPts, 'الخط الزمني لتقدّم وتراجع الحلقة (آخر '+tlPts.length+' أسابيع)')}
+    <div class="rec-box"><h4>توصيات ذكية لتطوير الحلقة</h4><ul>${recs.map(r=>`<li>${E(r)}</li>`).join('')}</ul></div>
     <div class="table-wrap"><table>
       <tr><th>الأسبوع</th><th>التاريخ</th><th>التنفيذ</th><th>الحضور</th><th>الغياب</th><th>نسبة الحضور</th><th>العائق</th></tr>
-      ${rs.map(r=>{const ra=attOf(r);return`<tr>
-        <td>الأسبوع ${r.w}</td>
-        <td>${E(r.dt)||'-'}</td>
-        <td class="${cl(pc(r.i))}"><b>${pc(r.i)}%</b></td>
-        <td>${ra?ra.pr+' / '+ra.tc:'-'}</td>
-        <td class="${ra&&ra.ab>0?'r':'n'}">${ra?ra.ab:'-'}</td>
-        <td class="${ra?cl(ra.pct):'n'}"><b>${ra?ra.pct+'%':'-'}</b></td>
-        <td>${E(r.o)||'-'}</td>
-      </tr>`}).join('')}
+      ${rs.map(r=>{const ra=attOf(r);return`<tr><td>الأسبوع ${r.w}</td><td>${E(r.dt)||'-'}</td><td class="${cl(pc(r.i))}"><b>${pc(r.i)}%</b></td><td>${ra?ra.pr+' / '+ra.tc:'-'}</td><td class="${ra&&ra.ab>0?'r':'n'}">${ra?ra.ab:'-'}</td><td class="${ra?cl(ra.pct):'n'}"><b>${ra?ra.pct+'%':'-'}</b></td><td>${E(r.o)||'-'}</td></tr>`}).join('')}
     </table></div>
     <h3 style="margin:18px 0 6px;color:var(--primary)">التزام البنود</h3>
     <div class="table-wrap"><table><tr><th>البند</th><th>المتوسط</th></tr>${its.map(x=>`<tr><td>${E(x[0])}</td><td class="${cl(x[1])}"><b>${x[1]}%</b></td></tr>`).join('')}</table></div>
@@ -897,63 +817,53 @@ function gm(){
   const m=+$('mo').value; if(!m) return;
   const pm=prevM(m), all=D.filter(r=>r.m===m), hs=[...new Set(all.map(r=>r.h))];
   const rows=hs.map(h=>{const rs=rsOf(h,m),a=av(rs),pr=pm?rsOf(h,pm):[],at=avgAtt(rs);return{h,a,d:pr.length?a-av(pr):null,n:rs.length,s:rs.some(r=>r.s),at}}).sort((x,y)=>y.a-x.a);
-  const A=Math.round(rows.reduce((s,r)=>s+r.a,0)/(rows.length||1));
-  const attAll=avgAtt(all);
+  const A=Math.round(rows.reduce((s,r)=>s+r.a,0)/(rows.length||1)), attAll=avgAtt(all);
   const pa=pm?(()=>{const p=D.filter(r=>r.m===pm),ph=[...new Set(p.map(r=>r.h))];return Math.round(ph.reduce((s,h)=>s+av(rsOf(h,pm)),0)/(ph.length||1))})():null;
-  const miss=activeNames().filter(h=>!hs.includes(h));
-  const t='تقرير شهر '+ml(m)+' لجميع الحلقات\nعدد الحلقات المرسِلة: '+rows.length+(activeNames().length?' من '+activeNames().length:'')+'\nمتوسط التنفيذ العام: '+A+'%'+(pa!=null?' (السابق '+pa+'%)':'')+(attAll?'\nمتوسط الحضور العام: '+attAll.pct+'% (الغياب '+(100-attAll.pct)+'%)':'')+'\nأعلى الحلقات: '+rows.slice(0,3).map(r=>r.h+' '+r.a+'%').join('، ')+'\nأبرز العوائق: '+(topObs(all)||'لا يوجد')+'\nطلبوا دعمًا: '+(rows.filter(r=>r.s).map(r=>r.h).join('، ')||'لا أحد')+'\nلم يرسلوا: '+(miss.join('، ')||'لا أحد');
+  const miss=activeNames().filter(h=>!hs.includes(h)), obs=topObs(all);
+
+  // توصيات تنفيذية شاملة للمتابِع
+  const gRecs=[];
+  if(rows.length) gRecs.push('الحلقة المتصدرة هذا الشهر: «'+rows[0].h+'» ('+rows[0].a+'%) — يُوصى بتكريمها أو إبرازها كنموذج محفّز.');
+  const low=rows.filter(r=>r.a<60);
+  if(low.length) gRecs.push('حلقات تحتاج إلى متابعة ودعم عاجل (أقل من 60%): '+low.map(r=>r.h).join('، ')+'.');
+  if(miss.length) gRecs.push('حلقات لم تُرسل أي تقرير هذا الشهر ('+miss.length+'): '+miss.join('، ')+' — يُوصى بالتواصل السريع معها.');
+  if(obs) gRecs.push('أبرز عائق مشترك بين الحلقات: «'+obs+'»؛ معالجته جماعيًا سترفع متوسط الأداء العام.');
+
+  const t='تقرير شهر '+ml(m)+' لجميع الحلقات\nعدد الحلقات المرسِلة: '+rows.length+(activeNames().length?' من '+activeNames().length:'')+'\nمتوسط التنفيذ العام: '+A+'%'+(pa!=null?' (السابق '+pa+'%)':'')+(attAll?'\nمتوسط الحضور العام: '+attAll.pct+'%':'')+'\nأعلى الحلقات: '+rows.slice(0,3).map(r=>r.h+' '+r.a+'%').join('، ')+'\nأبرز العوائق: '+(obs||'لا يوجد')+'\nلم يرسلوا: '+(miss.join('، ')||'لا أحد');
+
   $('rep').innerHTML=`<div class="card">
-    <div class="card-head"><h2 class="card-title">التقرير الشهري الشامل لجميع الحلقات</h2><span class="pill g">${ml(m)}</span></div>
+    <div class="card-head"><h2 class="card-title">التقرير التحليلي الشامل لجميع الحلقات</h2><span class="pill g">${ml(m)}</span></div>
     <div class="big ${cl(A)}">${A}%</div>
     <p class="m">متوسط التنفيذ العام${attAll?' · متوسط الحضور العام: <b class="'+cl(attAll.pct)+'">'+attAll.pct+'%</b>':''}${pa!=null?' · الشهر السابق '+pa+'% · <b class="'+dc(A-pa)+'">'+dl(A-pa)+'</b>':''}</p>
+    ${svgCompareBars(rows)}
+    <div class="rec-box"><h4>توصيات تنفيذية للمتابِع</h4><ul>${gRecs.map(r=>`<li>${E(r)}</li>`).join('')}</ul></div>
     <div class="table-wrap"><table>
-      <tr><th>الحلقة</th><th>التنفيذ</th><th>الحضور</th><th>متوسط الغياب</th><th>عن السابق</th><th>التقارير</th></tr>
-      ${rows.map(r=>`<tr>
-        <td>${E(r.h)}${r.s?' <span class="pill r">دعم</span>':''}</td>
-        <td class="${cl(r.a)}"><b>${r.a}%</b></td>
-        <td class="${r.at?cl(r.at.pct):'n'}">${r.at?'<b>'+r.at.pct+'%</b> ('+r.at.avgPr+'/'+r.at.avgTc+')':'-'}</td>
-        <td class="${r.at&&r.at.avgAb>0?'r':'n'}">${r.at?r.at.avgAb:'-'}</td>
-        <td class="${r.d==null?'n':dc(r.d)}">${r.d==null?'-':(r.d>0?'▲ +':r.d<0?'▼ ':'')+r.d}</td>
-        <td>${r.n}</td>
-      </tr>`).join('')}
+      <tr><th>الترتيب</th><th>الحلقة</th><th>التنفيذ</th><th>الحضور</th><th>متوسط الغياب</th><th>عن السابق</th><th>التقارير</th></tr>
+      ${rows.map((r,idx)=>`<tr><td>#${idx+1}</td><td>${E(r.h)}${r.s?' <span class="pill r">دعم</span>':''}</td><td class="${cl(r.a)}"><b>${r.a}%</b></td><td class="${r.at?cl(r.at.pct):'n'}">${r.at?'<b>'+r.at.pct+'%</b> ('+r.at.avgPr+'/'+r.at.avgTc+')':'-'}</td><td class="${r.at&&r.at.avgAb>0?'r':'n'}">${r.at?r.at.avgAb:'-'}</td><td class="${r.d==null?'n':dc(r.d)}">${r.d==null?'-':(r.d>0?'▲ +':r.d<0?'▼ ':'')+r.d}</td><td>${r.n}</td></tr>`).join('')}
     </table></div>
-    <p><b>أبرز العوائق:</b> ${E(topObs(all))||'لا يوجد'}</p>
-    <p><b>لم يرسلوا هذا الشهر:</b> ${E(miss.join('، '))||'لا أحد'}</p>
-    <textarea class="np" id="gt" rows="7" readonly>${E(t)}</textarea>
+    <textarea class="np" id="gt" rows="7" readonly style="margin-top:14px">${E(t)}</textarea>
     <div class="acts np"><button class="btn s" onclick="cp('gt')">نسخ الملخص</button><button class="btn" onclick="window.print()">طباعة / حفظ PDF</button></div>
   </div>`;
   $('rep').scrollIntoView({behavior:'smooth'});
 }
 
-function downloadFile(name,content,type){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([content],{type}));
-  a.download=name; a.click();
-}
-function exportJSON(){
-  downloadFile('halaqat_backup_'+todayISO()+'.json', JSON.stringify({exportedAt:new Date().toISOString(),accounts:ACCS,reports:D},null,2), 'application/json');
-}
+function downloadFile(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
+function exportJSON(){downloadFile('halaqat_backup_'+todayISO()+'.json', JSON.stringify({exportedAt:new Date().toISOString(),accounts:ACCS,reports:D},null,2), 'application/json')}
 function exportCSV(){
-  const m=+$('mo').value;
-  const rows=m?D.filter(r=>r.m===m):D;
+  const m=+$('mo').value, rows=m?D.filter(r=>r.m===m):D;
   const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const head=['الشهر','الأسبوع','التاريخ','الحلقة','عدد الأفراد','الحضور','الغياب','نسبة الحضور %','نسبة التنفيذ %','العائق','طلب دعم','ملاحظة','الخطوة القادمة'];
-  const lines=[head.map(esc).join(',')].concat(rows.map(r=>{
-    const ra=attOf(r);
-    return [r.m,r.w,r.dt||'',r.h,ra?ra.tc:'',ra?ra.pr:'',ra?ra.ab:'',ra?ra.pct:'',pc(r.i),r.o,r.s?'نعم':'لا',r.n,r.x].map(esc).join(',');
-  }));
+  const lines=[head.map(esc).join(',')].concat(rows.map(r=>{const ra=attOf(r);return[r.m,r.w,r.dt||'',r.h,ra?ra.tc:'',ra?ra.pr:'',ra?ra.ab:'',ra?ra.pct:'',pc(r.i),r.o,r.s?'نعم':'لا',r.n,r.x].map(esc).join(',')}));
   downloadFile('halaqat_'+(m||'all')+'.csv', '\uFEFF'+lines.join('\n'), 'text/csv;charset=utf-8');
 }
 
 const isOwnerMode = location.search.includes('admin=1') || location.hash === '#admin';
 if(isOwnerMode){
   $('roleBadge').textContent='لوحة المتابِع';
-  $('heroSub').textContent='إدارة الحسابات، مؤشرات الأداء، والحضور والغياب';
+  $('heroSub').textContent='التقارير التحليلية، إدارة الحسابات، والحضور والغياب';
   if(AKEY){$('owner').hidden=false;$('adminLogoutTop').hidden=false;load().then(ok=>{if(!ok){sessionStorage.removeItem('admin_key');$('owner').hidden=true;$('adminLogoutTop').hidden=true;$('loginBox').hidden=false}})}
   else{$('loginBox').hidden=false}
-}else{
-  initT();
-}
+}else{initT()}
 </script>
 </body>
 </html>
