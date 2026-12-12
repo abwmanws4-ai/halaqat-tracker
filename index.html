@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الحلقات</title>
+<style>
+:root{--bg:#f4f6f3;--s:#fff;--t:#1b2420;--m:#5f6f68;--p:#1f5c4a;--b:#d5ded9;--l:#e5f0ea;--g:#2e7d4f;--y:#b3741a;--r:#b93a2e}
+@media(prefers-color-scheme:dark){:root{--bg:#111917;--s:#1a2623;--t:#e8f0ed;--m:#9db0a9;--p:#58bfa0;--b:#2c3c38;--l:#21332f;--g:#5fc08a;--y:#e0b04a;--r:#ec7b6f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:400 16px/1.7 Tahoma,Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:24px;margin:8px 0;color:var(--p)}
+h2{font-size:18px;margin:0 0 6px}
+.m{color:var(--m);font-size:14px;margin:2px 0 10px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;margin-top:8px}
+input,select,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);margin-top:3px}
+.ck{display:flex;align-items:center;gap:8px;cursor:pointer}.ck input{width:auto}
+.it{display:grid;grid-template-columns:1fr 40px;gap:6px;padding:9px 0;border-bottom:1px dashed var(--b)}
+.it .two{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{display:inline-block;font:700 15px Tahoma,Arial;padding:10px 16px;border-radius:10px;border:1px solid var(--p);background:var(--p);color:#fff;text-decoration:none;cursor:pointer;min-height:42px}
+.btn.s,.chip,.x{background:transparent;color:var(--t);border-color:var(--b)}
+.chip{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--b);border-radius:20px;cursor:pointer;margin:3px 0 3px 4px}
+.x{border:1px solid var(--b);border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:16px}
+.st{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:var(--t);cursor:pointer}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rw{padding:10px 0;border-bottom:1px solid var(--b)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.bar{height:8px;border-radius:5px;background:var(--b);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%}
+.g{color:var(--g)}.y{color:var(--y)}.r{color:var(--r)}.n{color:var(--m)}
+.bar .g{background:var(--g)}.bar .y{background:var(--y)}.bar .r{background:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{border:1px solid var(--b);padding:6px 8px;text-align:start}
+th{background:var(--l)}
+.big{font-size:40px;font-weight:700;line-height:1}
+.msg{padding:10px;border-radius:8px;margin-top:10px;background:var(--l)}
+@media print{.np{display:none!important}body{background:#fff;color:#000}.card{border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="np">متابعة الحلقات</h1>
+
+<section id="teacher" class="np" hidden>
+  <div class="card">
+    <label>اسم الحلقة<input id="h" list="hl" placeholder="اختر أو اكتب اسم حلقتك" oninput="sv()"></label>
+    <datalist id="hl"></datalist>
+    <label>رقم الأسبوع في الشهر<select id="w" onchange="sv()"></select></label>
+  </div>
+  <div class="card">
+    <h2>بنود متابعتي</h2>
+    <p class="m">اضغط «+ بند جديد» لإضافة بند، واضغط على زر الحالة لتتغير: لم يُنفَّذ ← جزئيًا ← نُفّذ.</p>
+    <div id="items"></div>
+    <div id="sug"></div>
+    <button class="btn s" style="margin-top:8px" onclick="add()">+ بند جديد</button>
+  </div>
+  <div class="card">
+    <h2>العوائق والملاحظات</h2>
+    <label>أبرز عائق<select id="o" onchange="sv()"></select></label>
+    <label>ملاحظة قصيرة (دون أسماء أشخاص)<textarea id="n" rows="2" oninput="sv()"></textarea></label>
+    <label>الخطوة القادمة<input id="x" oninput="sv()"></label>
+    <label class="ck"><input type="checkbox" id="s" onchange="sv()">أحتاج دعمًا</label>
+  </div>
+  <div class="card">
+    <button class="btn" id="sendBtn" style="width:100%" onclick="send()">إرسال تقريري</button>
+    <div id="tm"></div>
+    <p class="m">إن انقطع الإنترنت يُحفظ التقرير في جهازك ويُرسل تلقائيًا فور عودة الاتصال.</p>
+    <button class="btn s" onclick="nw()">بدء أسبوع جديد</button>
+  </div>
+</section>
+
+<section id="loginBox" class="np" hidden>
+  <div class="card">
+    <h2>دخول المتابِع</h2>
+    <p class="m">أدخل الرمز السري (يُحفظ في متصفح جهازك فقط ولا يُكتب في الكود).</p>
+    <input id="keyIn" type="password" placeholder="الرمز السري">
+    <div class="acts"><button class="btn" onclick="doLogin()">دخول</button></div>
+    <div id="lmsg"></div>
+  </div>
+</section>
+
+<section id="owner" class="np" hidden>
+  <div class="card">
+    <h2>الشهر والتقارير</h2>
+    <select id="mo" onchange="dash()"></select>
+    <div class="acts">
+      <button class="btn s" onclick="load()">تحديث البيانات</button>
+      <button class="btn" onclick="gm()">تقرير الشهر لجميع الحلقات</button>
+      <button class="btn s" onclick="exportCSV()">تصدير Excel (CSV)</button>
+      <button class="btn s" onclick="exportJSON()">حفظ نسخة كاملة على جهازي (JSON)</button>
+    </div>
+    <p class="m" id="info"></p>
+  </div>
+  <div class="card">
+    <h2>قائمة الحلقات المتوقعة</h2>
+    <p class="m">اكتب اسم حلقة في كل سطر؛ تظهر للأساتذة كاقتراحات، ويظهر لك من لم يرسل.</p>
+    <textarea id="ex" rows="3"></textarea>
+    <div class="acts">
+      <button class="btn s" onclick="svn()">حفظ القائمة</button>
+      <button class="btn s" onclick="logout()">تسجيل خروج</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>لوحة الشهر</h2>
+    <div id="dash"></div>
+  </div>
+</section>
+
+<section id="rep"></section>
+</div>
+
+<script>
+const API = 'https://halaqat-api.abwmanws4.workers.dev';
+const $=i=>document.getElementById(i);
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={
+  g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},
+  s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+const ST=['لم يُنفَّذ','جزئيًا','نُفّذ'], IC=['⭕','🟡','✅'];
+const OB=['لا يوجد','انتظار الآخرين','ضيق الوقت','الخوف من التقصير','الإحباط من ضعف الحلقة','غياب المتابعة','فتور الصلة بالغاية','عائق آخر'];
+const SG=['اتصال بالأفراد','لقاء الحلقة','زيارة','لقاء فردي','ورد وقراءة','نشاط مشترك'];
+const pc=a=>a.length?Math.round(a.reduce((s,x)=>s+x[2],0)*50/a.length):0;
+const cl=p=>p>=83?'g':p>=50?'y':'r';
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+
+function cp(id){
+  const e=$(id); e.focus(); e.select();
+  try{document.execCommand('copy')}catch{}
+  try{navigator.clipboard.writeText(e.value)}catch{}
+}
+
+let T=LS.g('t',{h:'',w:Math.min(5,Math.ceil(new Date().getDate()/7)),i:[],o:0,n:'',s:0,x:''});
+function tmsg(t,c){$('tm').innerHTML='<div class="msg '+c+'">'+t+'</div>'}
+function sv(){T.h=$('h').value;T.w=+$('w').value||1;T.o=+$('o').value;T.n=$('n').value;T.x=$('x').value;T.s=$('s').checked?1:0;LS.s('t',T)}
+function ri(){
+  $('items').innerHTML=T.i.map((x,k)=>`
+    <div class="it">
+      <input value="${E(x[0])}" placeholder="بند المتابعة" oninput="T.i[${k}][0]=this.value;sv()">
+      <button class="x" onclick="del(${k})" aria-label="حذف">✕</button>
+      <div class="two">
+        <input value="${E(x[1])}" placeholder="موعده" oninput="T.i[${k}][1]=this.value;sv()">
+        <button class="st" onclick="cyc(${k})">${IC[x[2]]} ${ST[x[2]]}</button>
+      </div>
+    </div>`).join('');
+}
+function add(t){T.i.push([t||'','',0]);ri();sv()}
+function del(k){T.i.splice(k,1);ri();sv()}
+function cyc(k){T.i[k][2]=(T.i[k][2]+1)%3;ri();sv()}
+function pack(){return{h:T.h.trim(),w:T.w,i:T.i.filter(x=>x[0].trim()),o:T.o?OB[T.o]:'',n:T.n.trim(),s:T.s,x:T.x.trim()}}
+
+async function postReport(r){
+  const res=await fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});
+  if(!res.ok) throw new Error('failed');
+  return res.json();
+}
+async function send(){
+  const r=pack();
+  if(!r.h||!r.i.length){tmsg('اكتب اسم الحلقة وبندًا واحدًا على الأقل.','r');return}
+  if(!navigator.onLine){LS.s('p',r);tmsg('لا يوجد اتصال. حُفظ تقريرك وسيُرسل تلقائيًا عند عودة الإنترنت.','y');return}
+  $('sendBtn').disabled=true;
+  tmsg('جارٍ الإرسال...','n');
+  try{
+    await postReport(r);
+    LS.s('p',null);
+    tmsg('وصل تقريرك إلى المتابِع بنجاح، بارك الله فيك.','g');
+  }catch{
+    LS.s('p',r);
+    tmsg('تعذّر الإرسال حاليًا. حُفظ تقريرك وسيُعاد إرساله تلقائيًا عند تحسن الاتصال.','r');
+  }finally{$('sendBtn').disabled=false}
+}
+function retry(){
+  const p=LS.g('p',null);
+  if(p&&navigator.onLine){
+    postReport(p).then(()=>{LS.s('p',null);tmsg('تم إرسال تقريرك المحفوظ تلقائيًا.','g')}).catch(()=>{});
+  }
+}
+function nw(){T.w=T.w>=5?1:T.w+1;T.i.forEach(x=>x[2]=0);T.o=0;T.n='';T.x='';T.s=0;fill();ri();sv();$('tm').innerHTML=''}
+function fill(){$('h').value=T.h;$('w').value=T.w;$('o').value=T.o;$('n').value=T.n;$('x').value=T.x;$('s').checked=!!T.s}
+function initT(){
+  $('teacher').hidden=false;
+  $('o').innerHTML=OB.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+  $('w').innerHTML=[1,2,3,4,5].map(i=>`<option value="${i}">الأسبوع ${i}</option>`).join('');
+  $('sug').innerHTML=SG.map(s=>`<button class="chip" onclick="add('${s}')">+ ${s}</button>`).join('');
+  fill(); ri();
+  addEventListener('online',retry); retry();
+  fetch(API+'/names').then(r=>r.json()).then(a=>{
+    if(Array.isArray(a)) $('hl').innerHTML=a.map(n=>`<option value="${E(n)}">`).join('');
+  }).catch(()=>{});
+}
+
+let D=[], N=[], AKEY=LS.g('admin_key','');
+const ml=m=>new Date(Math.floor(m/100),m%100-1,1).toLocaleDateString('ar',{month:'long',year:'numeric'});
+const rsOf=(h,m)=>D.filter(r=>r.h===h&&r.m===m).sort((a,b)=>a.w-b.w);
+const av=rs=>rs.length?Math.round(rs.reduce((s,r)=>s+pc(r.i),0)/rs.length):0;
+const prevM=m=>{const a=[...new Set(D.map(r=>r.m))].filter(x=>x<m);return a.length?Math.max(...a):0};
+const dl=d=>d==null?'':(d>0?'▲ '+d:d<0?'▼ '+(-d):'● 0')+' عن الشهر السابق';
+const dc=d=>d>0?'g':d<0?'r':'n';
+const top=rs=>{const o={};rs.forEach(r=>{if(r.o)o[r.o]=(o[r.o]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(e=>e[0]+' ('+e[1]+')').join('، ')};
+function exl(){return $('ex').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+
+async function doLogin(){
+  AKEY=$('keyIn').value.trim();
+  if(!AKEY) return;
+  LS.s('admin_key',AKEY);
+  const ok=await load();
+  if(ok){$('loginBox').hidden=true;$('owner').hidden=false}
+  else{$('lmsg').innerHTML='<div class="msg r">الرمز السري غير صحيح أو تعذّر الاتصال بالخادم.</div>'}
+}
+function logout(){LS.s('admin_key','');location.reload()}
+
+async function load(){
+  $('info').textContent='جارٍ التحديث...';
+  try{
+    const res=await fetch(API+'/all',{headers:{'X-Admin-Key':AKEY}});
+    if(!res.ok) return false;
+    const data=await res.json();
+    D=data.reports||[];
+    if(Array.isArray(data.names)&&!$('ex').value) $('ex').value=data.names.join('\n');
+    const ms=[...new Set(D.map(r=>r.m))].sort((a,b)=>b-a), c=$('mo').value;
+    $('mo').innerHTML=ms.map(m=>`<option value="${m}">${ml(m)}</option>`).join('');
+    if(ms.includes(+c)) $('mo').value=c;
+    $('info').textContent='عدد التقارير المحفوظة: '+D.length+'. الأشهر محفوظة تلقائيًا ويمكنك مقارنتها أو حفظ نسخة على جهازك.';
+    dash();
+    return true;
+  }catch{
+    $('info').textContent='تعذّر جلب البيانات.';
+    return false;
+  }
+}
+
+async function svn(){
+  try{
+    const res=await fetch(API+'/names',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify(exl())});
+    $('info').textContent=res.ok?'حُفظت قائمة الحلقات بنجاح.':'تعذّر الحفظ.';
+  }catch{$('info').textContent='تعذّر الحفظ.'}
+  dash();
+}
+
+function dash(){
+  const m=+$('mo').value;
+  if(!m){$('dash').innerHTML='<p class="m">لا توجد تقارير بعد.</p>';return}
+  const pm=prevM(m);
+  N=[...new Set([...exl(),...D.filter(r=>r.m===m).map(r=>r.h)])];
+  $('dash').innerHTML=N.map((h,k)=>{
+    const rs=rsOf(h,m);
+    if(!rs.length) return `<div class="rw"><div class="top"><b>${E(h)}</b><span class="n">لم يرسل هذا الشهر</span></div></div>`;
+    const a=av(rs), pr=pm?rsOf(h,pm):[], d=pr.length?a-av(pr):null;
+    return `<div class="rw"><div class="top"><b>${E(h)}</b><span class="${cl(a)}">${a}%</span></div>
+      <div class="bar"><i class="${cl(a)}" style="width:${a}%"></i></div>
+      <div class="m">${rs.length} تقارير${d==null?'':' · <b class="'+dc(d)+'">'+dl(d)+'</b>'}${rs.some(r=>r.s)?' · <b class="r">طلب دعمًا</b>':''}</div>
+      <div class="acts"><button class="btn" onclick="mo(${k})">تقرير الحلقة والتغذية الراجعة</button></div></div>`;
+  }).join('')||'<p class="m">لا توجد حلقات.</p>';
+}
+
+function fbk(h,rs,a,pa,its){
+  const w=rs[rs.length-1].w;
+  let t='السلام عليكم أستاذ حلقة '+h+'،\nملخص شهرك حتى الأسبوع '+w+': أرسلت '+rs.length+' تقارير، ومتوسط تنفيذك '+a+'%.\n';
+  if(pa!=null) t+=(a>pa?'تحسّنت عن الشهر السابق ('+pa+'% إلى '+a+'%)، بارك الله فيك.':a<pa?'انخفض متوسطك عن الشهر السابق ('+pa+'% إلى '+a+'%)، فلنراجع معًا ما عاقك.':'متوسطك مثل الشهر السابق، فلنرفعه خطوة.')+'\n';
+  if(its.length>1) t+='أكثر بنودك التزامًا: '+its[0][0]+'، وأحوجها إلى اهتمام: '+its[its.length-1][0]+'.\n';
+  const o=top(rs); if(o) t+='أبرز العوائق: '+o+'.\n';
+  if(rs.some(r=>r.s)) t+='وصلنا طلبك للدعم وسنتواصل معك قريبًا.\n';
+  return t+'وفقك الله وسدّد خطاك.';
+}
+
+function mo(k){
+  const m=+$('mo').value, h=N[k], rs=rsOf(h,m), pm=prevM(m), pr=pm?rsOf(h,pm):[], a=av(rs), pa=pr.length?av(pr):null, it={};
+  rs.forEach(r=>r.i.forEach(x=>{const q=x[0].trim();(it[q]=it[q]||[]).push(x[2])}));
+  const its=Object.entries(it).map(e=>[e[0],Math.round(e[1].reduce((s,v)=>s+v,0)*50/e[1].length)]).sort((x,y)=>y[1]-x[1]);
+  const t=fbk(h,rs,a,pa,its);
+  $('rep').innerHTML=`<div class="card"><h2>التقرير الشهري: ${E(h)}</h2><p class="m">${ml(m)} · ${rs.length} تقارير</p>
+    <div class="big ${cl(a)}">${a}%</div>
+    <p class="m">متوسط التنفيذ${pa!=null?' · السابق '+pa+'% · <b class="'+dc(a-pa)+'">'+dl(a-pa)+'</b>':''}</p>
+    <table><tr><th>الأسبوع</th><th>التنفيذ</th><th>العائق</th></tr>${rs.map(r=>`<tr><td>${r.w}</td><td class="${cl(pc(r.i))}">${pc(r.i)}%</td><td>${E(r.o)||'-'}</td></tr>`).join('')}</table>
+    <h2 style="margin-top:14px">التزام البنود</h2>
+    <table><tr><th>البند</th><th>المتوسط</th></tr>${its.map(x=>`<tr><td>${E(x[0])}</td><td class="${cl(x[1])}">${x[1]}%</td></tr>`).join('')}</table>
+    <h2 style="margin-top:14px">التغذية الراجعة</h2>
+    <textarea id="mf" rows="7" oninput="$('mw').href=wa(this.value)">${E(t)}</textarea>
+    <div class="acts np"><button class="btn s" onclick="cp('mf')">نسخ</button><a class="btn s" id="mw" target="_blank" href="${wa(t)}">إرسال بواتساب (اختياري)</a><button class="btn s" onclick="window.print()">طباعة / PDF</button></div></div>`;
+  $('rep').scrollIntoView();
+}
+
+function gm(){
+  const m=+$('mo').value; if(!m) return;
+  const pm=prevM(m), all=D.filter(r=>r.m===m), hs=[...new Set(all.map(r=>r.h))];
+  const rows=hs.map(h=>{const rs=rsOf(h,m),a=av(rs),pr=pm?rsOf(h,pm):[];return{h,a,d:pr.length?a-av(pr):null,n:rs.length,s:rs.some(r=>r.s)}}).sort((x,y)=>y.a-x.a);
+  const A=Math.round(rows.reduce((s,r)=>s+r.a,0)/(rows.length||1));
+  const pa=pm?(()=>{const p=D.filter(r=>r.m===pm),ph=[...new Set(p.map(r=>r.h))];return Math.round(ph.reduce((s,h)=>s+av(rsOf(h,pm)),0)/(ph.length||1))})():null;
+  const miss=exl().filter(h=>!hs.includes(h));
+  const t='تقرير شهر '+ml(m)+' لجميع الحلقات\nعدد الحلقات المرسِلة: '+rows.length+(exl().length?' من '+exl().length:'')+'\nمتوسط التنفيذ العام: '+A+'%'+(pa!=null?' (السابق '+pa+'%)':'')+'\nأعلى الحلقات: '+rows.slice(0,3).map(r=>r.h+' '+r.a+'%').join('، ')+'\nأبرز العوائق: '+(top(all)||'لا يوجد')+'\nطلبوا دعمًا: '+(rows.filter(r=>r.s).map(r=>r.h).join('، ')||'لا أحد')+'\nلم يرسلوا: '+(miss.join('، ')||'لا أحد');
+  $('rep').innerHTML=`<div class="card"><h2>تقرير الشهر لجميع الحلقات: ${ml(m)}</h2>
+    <div class="big ${cl(A)}">${A}%</div>
+    <p class="m">متوسط التنفيذ العام${pa!=null?' · السابق '+pa+'% · <b class="'+dc(A-pa)+'">'+dl(A-pa)+'</b>':''}</p>
+    <table><tr><th>الحلقة</th><th>التنفيذ</th><th>عن السابق</th><th>التقارير</th></tr>${rows.map(r=>`<tr><td>${E(r.h)}${r.s?' ⚠':''}</td><td class="${cl(r.a)}">${r.a}%</td><td class="${r.d==null?'n':dc(r.d)}">${r.d==null?'-':(r.d>0?'▲ ':r.d<0?'▼ ':'')+Math.abs(r.d)}</td><td>${r.n}</td></tr>`).join('')}</table>
+    <p><b>أبرز العوائق:</b> ${E(top(all))||'لا يوجد'}</p>
+    <p><b>لم يرسلوا:</b> ${E(miss.join('، '))||'لا أحد'}</p>
+    <textarea id="gt" rows="7" readonly>${E(t)}</textarea>
+    <div class="acts np"><button class="btn s" onclick="cp('gt')">نسخ الملخص</button><button class="btn s" onclick="window.print()">طباعة / PDF</button></div></div>`;
+  $('rep').scrollIntoView();
+}
+
+function downloadFile(name,content,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name; a.click();
+}
+function exportJSON(){
+  downloadFile('halaqat_backup_'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify({exportedAt:new Date().toISOString(),names:exl(),reports:D},null,2), 'application/json');
+}
+function exportCSV(){
+  const m=+$('mo').value;
+  const rows=m?D.filter(r=>r.m===m):D;
+  const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['الشهر','الأسبوع','الحلقة','نسبة التنفيذ %','العائق','طلب دعم','ملاحظة','الخطوة القادمة'];
+  const lines=[head.map(esc).join(',')].concat(rows.map(r=>[r.m,r.w,r.h,pc(r.i),r.o,r.s?'نعم':'لا',r.n,r.x].map(esc).join(',')));
+  downloadFile('halaqat_'+(m||'all')+'.csv', '\uFEFF'+lines.join('\n'), 'text/csv;charset=utf-8');
+}
+
+const isOwnerMode = location.search.includes('admin=1') || location.hash === '#admin';
+if(isOwnerMode){
+  if(AKEY){$('owner').hidden=false;load().then(ok=>{if(!ok){$('owner').hidden=true;$('loginBox').hidden=false}})}
+  else{$('loginBox').hidden=false}
+}else{
+  initT();
+}
+</script>
+</body>
+</html>
