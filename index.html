@@ -94,8 +94,8 @@ input,select,textarea{
 input:focus,select:focus,textarea:focus{
   outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-soft); background:var(--surface);
 }
+input[readonly]{opacity:0.85; cursor:default}
 
-/* بطاقة ملخص الحضور الحي */
 .att-summary{
   display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;
   background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px;
@@ -104,7 +104,6 @@ input:focus,select:focus,textarea:focus{
 .att-box span{display:block; font-size:12px; color:var(--muted); font-weight:700}
 .att-box b{font-size:18px; font-weight:800}
 
-/* شريط الإنجاز الحي للأستاذ */
 .live-box{
   background:var(--primary-soft); border:1px solid var(--border);
   border-radius:13px; padding:11px 14px; margin-bottom:14px;
@@ -114,7 +113,6 @@ input:focus,select:focus,textarea:focus{
 .live-bar i{display:block; height:100%; border-radius:999px; transition:width .3s ease}
 .live-pct{font-size:19px; font-weight:800; min-width:52px; text-align:left}
 
-/* بنود المتابعة */
 .item-card{
   background:var(--surface-2); border:1px solid var(--border);
   border-radius:13px; padding:11px; margin-bottom:10px;
@@ -146,16 +144,19 @@ input:focus,select:focus,textarea:focus{
 
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  font-family:inherit; font-weight:700; font-size:14.8px; padding:10px 16px;
+  font-family:inherit; font-weight:700; font-size:14.5px; padding:9px 15px;
   border-radius:11px; border:1.5px solid var(--primary);
   background:var(--primary); color:#fff; text-decoration:none; cursor:pointer;
-  min-height:43px; transition:.18s;
+  min-height:42px; transition:.18s;
 }
 .btn:hover{background:var(--primary-2); border-color:var(--primary-2)}
 .btn:disabled{opacity:0.6; cursor:not-allowed}
 .btn.s{background:var(--surface); color:var(--text); border-color:var(--border)}
 .btn.s:hover{border-color:var(--primary); color:var(--primary); background:var(--primary-soft)}
 .btn.gold{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.danger{background:var(--red-soft); color:var(--red); border-color:rgba(192,57,43,0.3)}
+.btn.danger:hover{background:var(--red); color:#fff}
+.btn.sm{min-height:34px; padding:5px 11px; font-size:13px}
 .acts{display:flex; gap:9px; flex-wrap:wrap; margin-top:12px}
 
 .tabs{
@@ -164,7 +165,7 @@ input:focus,select:focus,textarea:focus{
   box-shadow:var(--shadow); overflow-x:auto;
 }
 .tab{
-  flex:1; min-width:115px; border:0; background:transparent; color:var(--muted);
+  flex:1; min-width:120px; border:0; background:transparent; color:var(--muted);
   font-family:inherit; font-weight:700; font-size:14px; padding:10px 12px;
   border-radius:10px; cursor:pointer; transition:.18s; white-space:nowrap;
 }
@@ -176,6 +177,16 @@ input:focus,select:focus,textarea:focus{
   cursor:pointer; font-weight:700; font-size:14px; color:var(--amber);
 }
 .ck-box input{width:18px; height:18px; margin:0; accent-color:var(--amber)}
+
+.cred-card{
+  background:var(--accent-soft); border:1.5px solid var(--accent);
+  border-radius:14px; padding:16px; margin:14px 0;
+}
+.cred-code{
+  font-family:monospace; font-size:22px; font-weight:800; letter-spacing:2px;
+  background:var(--surface); padding:8px 14px; border-radius:10px; display:inline-block;
+  border:1px dashed var(--accent); color:var(--primary); margin:6px 0;
+}
 
 .rw{
   padding:13px; border:1px solid var(--border); border-radius:13px;
@@ -238,6 +249,39 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 
 <div class="wrap">
 
+<!-- ============ شاشة دخول الأستاذ ============ -->
+<section id="teacherLogin" class="np" hidden>
+  <div class="card" style="max-width:460px;margin:20px auto">
+    <h2 class="card-title" style="margin-bottom:8px">تسجيل دخول الأستاذ</h2>
+    <p class="m">اختر اسم حلقتك وأدخل كلمة المرور التي استلمتها من المتابِع.</p>
+    <label>اسم الحلقة</label>
+    <input id="tlH" list="hl" placeholder="اختر أو اكتب اسم حلقتك">
+    <datalist id="hl"></datalist>
+    <label>كلمة المرور</label>
+    <input id="tlP" type="password" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter')tLogin()">
+    <div class="acts">
+      <button class="btn" id="tlBtn" style="width:100%" onclick="tLogin()">دخول</button>
+    </div>
+    <div id="tlMsg"></div>
+  </div>
+</section>
+
+<!-- ============ شاشة تغيير كلمة المرور الإجباري ============ -->
+<section id="changePassBox" class="np" hidden>
+  <div class="card" style="max-width:460px;margin:20px auto">
+    <h2 class="card-title" style="margin-bottom:8px">تعيين كلمة مرور جديدة</h2>
+    <p class="m">مرحبًا أستاذ <b id="cpName"></b>، لحماية حسابك يجب تغيير كلمة المرور المؤقتة قبل المتابعة.</p>
+    <label>كلمة المرور الجديدة (4 أحرف أو أرقام على الأقل)</label>
+    <input id="cp1" type="password" placeholder="اكتب كلمتك الجديدة">
+    <label>تأكيد كلمة المرور الجديدة</label>
+    <input id="cp2" type="password" placeholder="أعد كتابة الكلمة الجديدة" onkeydown="if(event.key==='Enter')doChangePass()">
+    <div class="acts">
+      <button class="btn" id="cpBtn" style="width:100%" onclick="doChangePass()">حفظ والدخول للنظام</button>
+    </div>
+    <div id="cpMsg"></div>
+  </div>
+</section>
+
 <!-- ============ صفحة الأستاذ ============ -->
 <section id="teacher" class="np" hidden>
   <div class="card">
@@ -246,12 +290,12 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         بيانات الحلقة والتاريخ
       </h2>
+      <button class="btn s sm" onclick="tLogout()">تسجيل خروج</button>
     </div>
     <div class="grid-3">
       <div>
-        <label>اسم الحلقة</label>
-        <input id="h" list="hl" placeholder="اختر أو اكتب اسم حلقتك" oninput="sv()">
-        <datalist id="hl"></datalist>
+        <label>اسم الحلقة (موثّق)</label>
+        <input id="h" readonly>
       </div>
       <div>
         <label>رقم الأسبوع في الشهر</label>
@@ -282,7 +326,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
         <input id="pr" type="number" min="0" inputmode="numeric" placeholder="مثلًا: 13" oninput="sv()">
       </div>
     </div>
-    <div class="att-summary" id="attSum">
+    <div class="att-summary">
       <div class="att-box"><span>الحاضرون</span><b class="g" id="sPr">-</b></div>
       <div class="att-box"><span>الغائبون</span><b class="r" id="sAb">-</b></div>
       <div class="att-box"><span>نسبة الحضور</span><b class="n" id="sPc">-</b></div>
@@ -295,15 +339,13 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         بنود المتابعة الأسبوعية
       </h2>
-      <button class="btn s" style="min-height:36px;padding:6px 14px;font-size:13.8px" onclick="add()">+ إضافة بند</button>
+      <button class="btn s sm" onclick="add()">+ إضافة بند</button>
     </div>
-
     <div class="live-box">
       <div style="font-size:13.5px;font-weight:700;color:var(--primary)">نسبة إنجازك</div>
       <div class="live-bar"><i id="liveBar" class="g" style="width:0%"></i></div>
       <div class="live-pct g" id="livePct">0%</div>
     </div>
-
     <p class="m">اضغط على زر الحالة بجانب كل بند لتغييره: <b>لم يُنفَّذ</b> ← <b>جزئيًا</b> ← <b>نُفّذ</b>.</p>
     <div id="items"></div>
     <div class="m" style="margin-top:12px;margin-bottom:4px">إضافة سريعة من البنود المقترحة:</div>
@@ -352,7 +394,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 <section id="loginBox" class="np" hidden>
   <div class="card" style="max-width:460px;margin:20px auto">
     <h2 class="card-title" style="margin-bottom:8px">دخول لوحة المتابِع</h2>
-    <p class="m">أدخل الرمز السري للوصول إلى تقارير الحلقات ومؤشرات الحضور والأداء.</p>
+    <p class="m">أدخل الرمز السري للوصول إلى تقارير الحلقات وإدارة حسابات الأساتذة.</p>
     <input id="keyIn" type="password" placeholder="أدخل الرمز السري" onkeydown="if(event.key==='Enter')doLogin()">
     <div class="acts">
       <button class="btn" style="width:100%" onclick="doLogin()">تسجيل الدخول</button>
@@ -368,7 +410,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
   <div class="tabs">
     <button class="tab active" id="tb1" onclick="setTab(1)">لوحة الأداء والحضور</button>
     <button class="tab" id="tb2" onclick="setTab(2)">التقارير والنسخ الاحتياطي</button>
-    <button class="tab" id="tb3" onclick="setTab(3)">إدارة الحلقات</button>
+    <button class="tab" id="tb3" onclick="setTab(3)">إدارة الحلقات وكلمات المرور</button>
   </div>
 
   <div id="pane1">
@@ -400,13 +442,22 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 
   <div id="pane3" hidden>
     <div class="card">
-      <h2 class="card-title" style="margin-bottom:8px">قائمة الحلقات المتوقعة</h2>
-      <p class="m">اكتب اسم حلقة في كل سطر؛ تظهر للأساتذة كاقتراحات تلقائية، وتساعدك في معرفة من لم يرسل هذا الشهر.</p>
-      <textarea id="ex" rows="6" placeholder="حلقة النور&#10;حلقة الهدى&#10;حلقة الفرقان"></textarea>
-      <div class="acts" style="justify-content:space-between">
-        <button class="btn" onclick="svn()">حفظ القائمة</button>
-        <button class="btn s" onclick="logout()">تسجيل خروج</button>
+      <div class="card-head">
+        <h2 class="card-title">إنشاء حساب حلقة جديد</h2>
+        <button class="btn s sm" onclick="logout()">تسجيل خروج المتابِع</button>
       </div>
+      <p class="m">أضف اسم الحلقة ليصدر النظام لها كلمة مرور مؤقتة ورسالة دعوة جاهزة للإرسال عبر واتساب.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="newH" placeholder="اكتب اسم الحلقة الجديدة (مثلًا: حلقة النور)" style="flex:1;min-width:220px" onkeydown="if(event.key==='Enter')createAcc()">
+        <button class="btn" onclick="createAcc()">+ إنشاء وإصدار كلمة مؤقتة</button>
+      </div>
+      <div id="credBox"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:8px">حسابات الحلقات المسجّلة</h2>
+      <p class="m">يمكنك تصفير كلمة مرور أي أستاذ عند نسيانها، أو إيقاف صفحته مؤقتًا، أو إعادة تفعيلها.</p>
+      <div id="accList"></div>
     </div>
   </div>
 </section>
@@ -416,6 +467,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 
 <script>
 const API = 'https://halaqat-api.abwmanws4.workers.dev';
+const SITE_URL = location.origin + location.pathname;
 const $=i=>document.getElementById(i);
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS={
@@ -430,7 +482,6 @@ const pc=a=>a.length?Math.round(a.reduce((s,x)=>s+x[2],0)*50/a.length):0;
 const cl=p=>p>=83?'g':p>=50?'y':'r';
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 
-/* دوال حساب الحضور والغياب */
 const attOf=r=>{
   const tc=+r.tc||0, pr=Math.min(tc, Math.max(0, +r.pr||0));
   if(!tc) return null;
@@ -456,9 +507,63 @@ function setTab(n){
   });
 }
 
-/* ===== واجهة الأستاذ ===== */
-let T=LS.g('t',{h:'',w:Math.min(5,Math.ceil(new Date().getDate()/7)),dt:todayISO(),tc:'',pr:'',i:[],o:0,n:'',s:0,x:''});
+/* ===== مصادقة الأستاذ وواجهته ===== */
+let TKEY = LS.g('t_token','');
+let T = LS.g('t',{h:'',w:Math.min(5,Math.ceil(new Date().getDate()/7)),dt:todayISO(),tc:'',pr:'',i:[],o:0,n:'',s:0,x:''});
 if(!T.dt) T.dt=todayISO();
+
+function showTeacherScreen(which){
+  $('teacherLogin').hidden = (which !== 'login');
+  $('changePassBox').hidden = (which !== 'change');
+  $('teacher').hidden = (which !== 'app');
+}
+function tLogout(){
+  LS.s('t_token',''); TKEY='';
+  showTeacherScreen('login');
+  $('tlP').value=''; $('tlMsg').innerHTML='';
+}
+async function tLogin(){
+  const h=$('tlH').value.trim(), password=$('tlP').value.trim();
+  if(!h||!password){$('tlMsg').innerHTML='<div class="msg r">يرجى إدخال اسم الحلقة وكلمة المرور.</div>';return}
+  $('tlBtn').disabled=true;
+  $('tlMsg').innerHTML='<div class="msg n">جارٍ التحقق...</div>';
+  try{
+    const res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({h,password})});
+    const data=await res.json();
+    if(!res.ok){$('tlMsg').innerHTML='<div class="msg r">'+E(data.error||'فشل الدخول')+'</div>';return}
+    TKEY=data.token; LS.s('t_token',TKEY);
+    T.h=data.h; LS.s('t',T);
+    if(data.mustChange){
+      $('cpName').textContent=data.h;
+      showTeacherScreen('change');
+    }else{
+      openTeacherApp(data.h);
+    }
+  }catch{
+    $('tlMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>';
+  }finally{$('tlBtn').disabled=false}
+}
+async function doChangePass(){
+  const p1=$('cp1').value.trim(), p2=$('cp2').value.trim();
+  if(p1.length<4){$('cpMsg').innerHTML='<div class="msg r">كلمة المرور يجب أن تكون 4 أحرف على الأقل.</div>';return}
+  if(p1!==p2){$('cpMsg').innerHTML='<div class="msg r">كلمتا المرور غير متطابقتين.</div>';return}
+  $('cpBtn').disabled=true;
+  try{
+    const res=await fetch(API+'/auth/change-password',{method:'POST',headers:{'Content-Type':'application/json','X-Teacher-Token':TKEY},body:JSON.stringify({newPassword:p1})});
+    const data=await res.json();
+    if(!res.ok){$('cpMsg').innerHTML='<div class="msg r">'+E(data.error||'تعذّر الحفظ')+'</div>';return}
+    TKEY=data.token; LS.s('t_token',TKEY);
+    openTeacherApp(data.h);
+  }catch{
+    $('cpMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>';
+  }finally{$('cpBtn').disabled=false}
+}
+function openTeacherApp(hName){
+  T.h=hName; LS.s('t',T);
+  showTeacherScreen('app');
+  fill(); ri();
+  retry();
+}
 
 function tmsg(t,c){$('tm').innerHTML='<div class="msg '+c+'">'+t+'</div>'}
 function updateLive(){
@@ -482,7 +587,7 @@ function updateLive(){
   }
 }
 function sv(){
-  T.h=$('h').value; T.w=+$('w').value||1; T.dt=$('dt').value||todayISO();
+  T.w=+$('w').value||1; T.dt=$('dt').value||todayISO();
   T.tc=$('tc').value; T.pr=$('pr').value;
   if(T.tc!=='' && T.pr!=='' && +T.pr > +T.tc){ T.pr=T.tc; $('pr').value=T.tc; }
   T.o=+$('o').value; T.n=$('n').value; T.x=$('x').value; T.s=$('s').checked?1:0;
@@ -511,17 +616,22 @@ function del(k){T.i.splice(k,1);ri();sv()}
 function cyc(k){T.i[k][2]=(T.i[k][2]+1)%3;ri();sv()}
 function pack(){
   const tc=+T.tc||0, pr=T.pr!==''?Math.min(tc,Math.max(0,+T.pr||0)):0;
-  return{h:T.h.trim(),w:T.w,dt:T.dt||todayISO(),tc,pr,i:T.i.filter(x=>x[0].trim()),o:T.o?OB[T.o]:'',n:T.n.trim(),s:T.s,x:T.x.trim()};
+  return{w:T.w,dt:T.dt||todayISO(),tc,pr,i:T.i.filter(x=>x[0].trim()),o:T.o?OB[T.o]:'',n:T.n.trim(),s:T.s,x:T.x.trim()};
 }
-
 async function postReport(r){
-  const res=await fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});
-  if(!res.ok) throw new Error('failed');
-  return res.json();
+  const res=await fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json','X-Teacher-Token':TKEY},body:JSON.stringify(r)});
+  const data=await res.json().catch(()=>({}));
+  if(res.status===401||res.status===403){
+    alert(data.error||'انتهت جلستك أو تم إيقاف الحساب.');
+    tLogout();
+    throw new Error('auth');
+  }
+  if(!res.ok) throw new Error(data.error||'failed');
+  return data;
 }
 async function send(){
   const r=pack();
-  if(!r.h||!r.i.length){tmsg('يرجى كتابة اسم الحلقة وإضافة بند واحد على الأقل قبل الإرسال.','r');return}
+  if(!r.i.length){tmsg('يرجى إضافة بند واحد على الأقل قبل الإرسال.','r');return}
   if(!navigator.onLine){LS.s('p',r);tmsg('لا يوجد اتصال بالإنترنت حاليًا. حُفظ تقريرك وسيُرسل تلقائيًا فور عودة الاتصال.','y');return}
   $('sendBtn').disabled=true;
   tmsg('جارٍ إرسال التقرير...','n');
@@ -529,22 +639,21 @@ async function send(){
     await postReport(r);
     LS.s('p',null);
     tmsg('تم إرسال تقريرك بنجاح إلى المتابِع، بارك الله في جهودك.','g');
-  }catch{
-    LS.s('p',r);
-    tmsg('تعذّر الإرسال حاليًا. حُفظ تقريرك في جهازك وسيُعاد إرساله تلقائيًا عند تحسّن الاتصال.','r');
+  }catch(e){
+    if(e.message!=='auth'){
+      LS.s('p',r);
+      tmsg('تعذّر الإرسال حاليًا. حُفظ تقريرك في جهازك وسيُعاد إرساله تلقائيًا.','r');
+    }
   }finally{$('sendBtn').disabled=false}
 }
 function retry(){
   const p=LS.g('p',null);
-  if(p&&navigator.onLine){
+  if(p&&TKEY&&navigator.onLine){
     postReport(p).then(()=>{LS.s('p',null);tmsg('تم إرسال تقريرك المحفوظ تلقائيًا.','g')}).catch(()=>{});
   }
 }
 function nw(){
-  T.w=T.w>=5?1:T.w+1;
-  T.dt=todayISO();
-  /* عدد الأفراد T.tc يبقى ثابتًا تلقائيًا ولا يتصفّر، بينما يُفرّغ عدد الحاضرين للأسبوع الجديد */
-  T.pr='';
+  T.w=T.w>=5?1:T.w+1; T.dt=todayISO(); T.pr='';
   T.i.forEach(x=>{x[2]=0;x[1]=todayISO()});
   T.o=0; T.n=''; T.x=''; T.s=0;
   fill(); ri(); sv(); $('tm').innerHTML='';
@@ -554,20 +663,40 @@ function fill(){
   $('tc').value=T.tc??''; $('pr').value=T.pr??'';
   $('o').value=T.o; $('n').value=T.n; $('x').value=T.x; $('s').checked=!!T.s;
 }
-function initT(){
-  $('teacher').hidden=false;
+async function initT(){
   $('o').innerHTML=OB.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
   $('w').innerHTML=[1,2,3,4,5].map(i=>`<option value="${i}">الأسبوع ${i}</option>`).join('');
   $('sug').innerHTML=SG.map(s=>`<button class="chip" onclick="add('${s}')">+ ${s}</button>`).join('');
-  fill(); ri();
-  addEventListener('online',retry); retry();
+  addEventListener('online',retry);
+
   fetch(API+'/names').then(r=>r.json()).then(a=>{
     if(Array.isArray(a)) $('hl').innerHTML=a.map(n=>`<option value="${E(n)}">`).join('');
   }).catch(()=>{});
+
+  if(!TKEY){ showTeacherScreen('login'); return; }
+  try{
+    const res=await fetch(API+'/auth/me',{headers:{'X-Teacher-Token':TKEY}});
+    const data=await res.json();
+    if(!res.ok){
+      LS.s('t_token',''); TKEY='';
+      showTeacherScreen('login');
+      if(data.error) $('tlMsg').innerHTML='<div class="msg r">'+E(data.error)+'</div>';
+      return;
+    }
+    if(data.mustChange){
+      $('cpName').textContent=data.h;
+      showTeacherScreen('change');
+    }else{
+      openTeacherApp(data.h);
+    }
+  }catch{
+    if(T.h) openTeacherApp(T.h);
+    else showTeacherScreen('login');
+  }
 }
 
 /* ===== لوحة المتابِع ===== */
-let D=[], N=[], AKEY=LS.g('admin_key','');
+let D=[], ACCS=[], N=[], AKEY=LS.g('admin_key','');
 const ml=m=>new Date(Math.floor(m/100),m%100-1,1).toLocaleDateString('ar',{month:'long',year:'numeric'});
 const rsOf=(h,m)=>D.filter(r=>r.h===h&&r.m===m).sort((a,b)=>a.w-b.w);
 const av=rs=>rs.length?Math.round(rs.reduce((s,r)=>s+pc(r.i),0)/rs.length):0;
@@ -575,7 +704,7 @@ const prevM=m=>{const a=[...new Set(D.map(r=>r.m))].filter(x=>x<m);return a.leng
 const dl=d=>d==null?'':(d>0?'▲ +'+d:d<0?'▼ '+d:'● 0')+' عن السابق';
 const dc=d=>d>0?'g':d<0?'r':'n';
 const topObs=rs=>{const o={};rs.forEach(r=>{if(r.o)o[r.o]=(o[r.o]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(e=>e[0]+' ('+e[1]+')').join('، ')};
-function exl(){return $('ex').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+const activeNames=()=>ACCS.filter(a=>!a.disabled).map(a=>a.h);
 
 async function doLogin(){
   AKEY=$('keyIn').value.trim();
@@ -594,12 +723,12 @@ async function load(){
     if(!res.ok) return false;
     const data=await res.json();
     D=data.reports||[];
-    if(Array.isArray(data.names)&&!$('ex').value) $('ex').value=data.names.join('\n');
+    ACCS=data.accounts||[];
     const ms=[...new Set(D.map(r=>r.m))].sort((a,b)=>b-a), c=$('mo').value;
     $('mo').innerHTML=ms.length?ms.map(m=>`<option value="${m}">${ml(m)}</option>`).join(''):'<option value="">لا توجد أشهر بعد</option>';
     if(ms.includes(+c)) $('mo').value=c;
-    $('info').textContent='إجمالي التقارير المحفوظة في النظام: '+D.length+' تقريرًا.';
-    dash();
+    $('info').textContent='إجمالي التقارير المحفوظة: '+D.length+' تقريرًا · عدد الحسابات المسجّلة: '+ACCS.length;
+    dash(); renderAccounts();
     return true;
   }catch{
     $('info').textContent='تعذّر جلب البيانات.';
@@ -607,12 +736,71 @@ async function load(){
   }
 }
 
-async function svn(){
-  try{
-    const res=await fetch(API+'/names',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify(exl())});
-    alert(res.ok?'تم حفظ قائمة الحلقات بنجاح.':'تعذّر الحفظ.');
-  }catch{alert('تعذّر الحفظ.')}
-  dash();
+/* ===== إدارة حسابات الأساتذة وكلمات المرور ===== */
+function showCredCard(h, tempPass, isReset){
+  const invite = `السلام عليكم أستاذ حلقة (${h})،\n${isReset?'تم تصفير كلمة المرور الخاصة بك في منصة متابعة الحلقات.':'تم تفعيل حسابك في منصة متابعة الحلقات.'}\n\nالرابط: ${SITE_URL}\nاسم الحلقة: ${h}\nكلمة المرور المؤقتة: ${tempPass}\n\n(ملاحظة: سيطلب منك النظام تغيير الكلمة المؤقتة فور الدخول).`;
+  $('credBox').innerHTML=`
+    <div class="cred-card">
+      <div style="font-weight:800;color:var(--primary)">${isReset?'تم إصدار كلمة مرور مؤقتة جديدة':'تم إنشاء الحساب بنجاح'}: ${E(h)}</div>
+      <div class="cred-code">${E(tempPass)}</div>
+      <textarea id="invTxt" rows="6" readonly style="margin-top:8px">${E(invite)}</textarea>
+      <div class="acts">
+        <button class="btn s sm" onclick="cp('invTxt')">نسخ رسالة الدعوة</button>
+        <a class="btn sm" target="_blank" href="${wa(invite)}">إرسال للأستاذ عبر واتساب</a>
+      </div>
+    </div>`;
+}
+async function createAcc(){
+  const h=$('newH').value.trim();
+  if(!h) return;
+  const res=await fetch(API+'/admin/accounts/create',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h})});
+  const data=await res.json();
+  if(!res.ok){alert(data.error||'تعذّر الإنشاء');return}
+  $('newH').value='';
+  showCredCard(data.h, data.tempPassword, false);
+  load();
+}
+async function resetAcc(h){
+  if(!confirm('تصفير كلمة المرور لحلقة «'+h+'» وإصدار كلمة مؤقتة جديدة؟')) return;
+  const res=await fetch(API+'/admin/accounts/reset',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h})});
+  const data=await res.json();
+  if(!res.ok){alert(data.error||'تعذّر التصفير');return}
+  showCredCard(data.h, data.tempPassword, true);
+  load();
+}
+async function toggleAcc(h, disable){
+  const res=await fetch(API+'/admin/accounts/toggle',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h,disabled:disable})});
+  if(!res.ok){alert('تعذّر تحديث الحالة');return}
+  load();
+}
+async function deleteAcc(h){
+  if(!confirm('حذف حساب حلقة «'+h+'» نهائيًا؟ (التقارير السابقة ستبقى محفوظة في الأرشيف)')) return;
+  await fetch(API+'/admin/accounts/delete',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({h})});
+  load();
+}
+function renderAccounts(){
+  if(!ACCS.length){
+    $('accList').innerHTML='<p class="m">لا توجد حسابات مسجّلة بعد. أضف أول حلقة من الأعلى.</p>';
+    return;
+  }
+  $('accList').innerHTML=ACCS.map(a=>{
+    const badge = a.disabled
+      ? '<span class="pill r">موقوف</span>'
+      : a.mustChange
+        ? '<span class="pill y">بانتظار تغيير الكلمة المؤقتة</span>'
+        : '<span class="pill g">نشط</span>';
+    const safeH = E(a.h).replace(/'/g,"\\'");
+    return `<div class="rw">
+      <div class="top-row">
+        <div><b>${E(a.h)}</b> ${badge}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn s sm" onclick="resetAcc('${safeH}')">تصفير الكلمة</button>
+          <button class="btn ${a.disabled?'':'danger'} sm" onclick="toggleAcc('${safeH}',${!a.disabled})">${a.disabled?'إعادة تفعيل':'إيقاف الصفحة'}</button>
+          <button class="btn s sm" onclick="deleteAcc('${safeH}')">حذف</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function renderKPIs(m){
@@ -626,7 +814,7 @@ function renderKPIs(m){
   const pAvg=ph.length?Math.round(ph.reduce((s,h)=>s+av(rsOf(h,pm)),0)/ph.length):null;
   const diff=pAvg!=null?avgAll-pAvg:null;
   const supCount=hs.filter(h=>rsOf(h,m).some(r=>r.s)).length;
-  const totalExp=exl().length||hs.length;
+  const totalExp=activeNames().length||hs.length;
 
   $('kpis').innerHTML=`
     <div class="kpi"><div class="kpi-label">متوسط التنفيذ</div><div class="kpi-val ${cl(avgAll)}">${avgAll}%</div><div class="kpi-sub">${diff==null?'الشهر الحالي':'<b class="'+dc(diff)+'">'+dl(diff)+'</b>'}</div></div>
@@ -641,7 +829,7 @@ function dash(){
   renderKPIs(m);
   if(!m){$('dash').innerHTML='<p class="m" style="text-align:center;padding:24px">لا توجد تقارير مستلمة بعد.</p>';return}
   const pm=prevM(m);
-  N=[...new Set([...exl(),...D.filter(r=>r.m===m).map(r=>r.h)])];
+  N=[...new Set([...activeNames(),...D.filter(r=>r.m===m).map(r=>r.h)])];
   $('dash').innerHTML=N.map((h,k)=>{
     const rs=rsOf(h,m);
     if(!rs.length) return `<div class="rw"><div class="top-row"><b>${E(h)}</b><span class="pill" style="background:var(--border);color:var(--muted)">لم يرسل هذا الشهر</span></div></div>`;
@@ -658,7 +846,7 @@ function dash(){
       <div class="bar"><i class="${cl(a)}" style="width:${a}%"></i></div>
       <div class="top-row" style="margin-top:8px">
         <span class="m" style="margin:0">${rs.length} تقارير${d==null?'':' · <b class="'+dc(d)+'">'+dl(d)+'</b>'}</span>
-        <button class="btn s" style="min-height:36px;padding:6px 14px;font-size:13.5px" onclick="mo(${k})">التقرير والتغذية الراجعة</button>
+        <button class="btn s sm" onclick="mo(${k})">التقرير والتغذية الراجعة</button>
       </div>
     </div>`;
   }).join('')||'<p class="m">لا توجد حلقات.</p>';
@@ -712,8 +900,8 @@ function gm(){
   const A=Math.round(rows.reduce((s,r)=>s+r.a,0)/(rows.length||1));
   const attAll=avgAtt(all);
   const pa=pm?(()=>{const p=D.filter(r=>r.m===pm),ph=[...new Set(p.map(r=>r.h))];return Math.round(ph.reduce((s,h)=>s+av(rsOf(h,pm)),0)/(ph.length||1))})():null;
-  const miss=exl().filter(h=>!hs.includes(h));
-  const t='تقرير شهر '+ml(m)+' لجميع الحلقات\nعدد الحلقات المرسِلة: '+rows.length+(exl().length?' من '+exl().length:'')+'\nمتوسط التنفيذ العام: '+A+'%'+(pa!=null?' (السابق '+pa+'%)':'')+(attAll?'\nمتوسط الحضور العام: '+attAll.pct+'% (الغياب '+(100-attAll.pct)+'%)':'')+'\nأعلى الحلقات: '+rows.slice(0,3).map(r=>r.h+' '+r.a+'%').join('، ')+'\nأبرز العوائق: '+(topObs(all)||'لا يوجد')+'\nطلبوا دعمًا: '+(rows.filter(r=>r.s).map(r=>r.h).join('، ')||'لا أحد')+'\nلم يرسلوا: '+(miss.join('، ')||'لا أحد');
+  const miss=activeNames().filter(h=>!hs.includes(h));
+  const t='تقرير شهر '+ml(m)+' لجميع الحلقات\nعدد الحلقات المرسِلة: '+rows.length+(activeNames().length?' من '+activeNames().length:'')+'\nمتوسط التنفيذ العام: '+A+'%'+(pa!=null?' (السابق '+pa+'%)':'')+(attAll?'\nمتوسط الحضور العام: '+attAll.pct+'% (الغياب '+(100-attAll.pct)+'%)':'')+'\nأعلى الحلقات: '+rows.slice(0,3).map(r=>r.h+' '+r.a+'%').join('، ')+'\nأبرز العوائق: '+(topObs(all)||'لا يوجد')+'\nطلبوا دعمًا: '+(rows.filter(r=>r.s).map(r=>r.h).join('، ')||'لا أحد')+'\nلم يرسلوا: '+(miss.join('، ')||'لا أحد');
   $('rep').innerHTML=`<div class="card">
     <div class="card-head"><h2 class="card-title">التقرير الشهري الشامل لجميع الحلقات</h2><span class="pill g">${ml(m)}</span></div>
     <div class="big ${cl(A)}">${A}%</div>
@@ -743,7 +931,7 @@ function downloadFile(name,content,type){
   a.download=name; a.click();
 }
 function exportJSON(){
-  downloadFile('halaqat_backup_'+todayISO()+'.json', JSON.stringify({exportedAt:new Date().toISOString(),names:exl(),reports:D},null,2), 'application/json');
+  downloadFile('halaqat_backup_'+todayISO()+'.json', JSON.stringify({exportedAt:new Date().toISOString(),accounts:ACCS,reports:D},null,2), 'application/json');
 }
 function exportCSV(){
   const m=+$('mo').value;
@@ -760,7 +948,7 @@ function exportCSV(){
 const isOwnerMode = location.search.includes('admin=1') || location.hash === '#admin';
 if(isOwnerMode){
   $('roleBadge').textContent='لوحة المتابِع';
-  $('heroSub').textContent='إدارة الحلقات، مؤشرات الأداء، والحضور والغياب';
+  $('heroSub').textContent='إدارة الحسابات، مؤشرات الأداء، والحضور والغياب';
   if(AKEY){$('owner').hidden=false;load().then(ok=>{if(!ok){$('owner').hidden=true;$('loginBox').hidden=false}})}
   else{$('loginBox').hidden=false}
 }else{
