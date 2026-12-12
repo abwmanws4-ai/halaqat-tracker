@@ -285,7 +285,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
 </section>
 
 <!-- ============ صفحة الأستاذ ============ -->
-<section id="teacher" class="np" hidden>
+<section id="teacher" class="np" hidden><div id="remBanner" hidden></div>
   <div class="card">
     <div class="card-head">
       <h2 class="card-title">بيانات الحلقة والتاريخ</h2>
@@ -377,7 +377,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <select id="mo" onchange="dash()" style="width:auto;min-width:170px"></select>
           <button class="btn s" onclick="load()">تحديث</button>
-          <button class="btn" onclick="gm()">التقرير التحليلي الشامل</button>
+          <button class="btn gold" onclick="sendReminder('all')">تذكير (الصفحة + واتساب)</button><button class="btn" onclick="gm()">التقرير التحليلي الشامل</button>
         </div>
       </div>
       <p class="m" id="info"></p>
@@ -562,7 +562,7 @@ async function tLogin(){
     if(!res.ok){$('tlMsg').innerHTML='<div class="msg r">'+E(data.error||'فشل الدخول')+'</div>';return}
     TKEY=data.token; LS.s('t_token',TKEY); T.h=data.h; LS.s('t',T);
     if(data.mustChange){$('cpName').textContent=data.h; showTeacherScreen('change')}
-    else{openTeacherApp(data.h)}
+    else{openTeacherApp(data.h);showReminder(data.reminder)}
   }catch{$('tlMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>'}
   finally{$('tlBtn').disabled=false}
 }
@@ -578,6 +578,19 @@ async function doChangePass(){
     TKEY=data.token; LS.s('t_token',TKEY); openTeacherApp(data.h);
   }catch{$('cpMsg').innerHTML='<div class="msg r">تعذّر الاتصال بالخادم.</div>'}
   finally{$('cpBtn').disabled=false}
+}
+function showReminder(rem){
+  if(!rem || !rem.at || LS.g('rem_dismiss','')===rem.at){$('remBanner').hidden=true;return}
+  $('remBanner').hidden=false;
+  $('remBanner').innerHTML=`<div class="card" style="background:var(--accent-soft);border-color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><b style="color:var(--amber)">تنبيه من المتابِع:</b> ${E(rem.text)}</div>
+    <button class="btn s sm" onclick="LS.s('rem_dismiss','${E(rem.at)}');$('remBanner').hidden=true">تم الاطلاع</button>
+  </div>`;
+}
+function sendReminder(target){
+  const txt='تذكير بإرسال متابعة الأسبوع';
+  fetch(API+'/admin/remind',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':AKEY},body:JSON.stringify({text:txt,target:target||'all'})}).catch(()=>{});
+  window.open(wa(txt),'_blank');
 }
 function openTeacherApp(hName){T.h=hName; LS.s('t',T); showTeacherScreen('app'); fill(); ri(); retry()}
 function tmsg(t,c){$('tm').innerHTML='<div class="msg '+c+'">'+t+'</div>'}
@@ -620,7 +633,7 @@ async function send(){
   const r=pack(); if(!r.i.length){tmsg('يرجى إضافة بند واحد على الأقل.','r');return}
   if(!navigator.onLine){LS.s('p',r);tmsg('لا يوجد اتصال؛ حُفظ التقرير وسيُرسل تلقائيًا عند عودة الإنترنت.','y');return}
   $('sendBtn').disabled=true; tmsg('جارٍ إرسال التقرير...','n');
-  try{await postReport(r);LS.s('p',null);tmsg('تم إرسال تقريرك بنجاح إلى المتابِع، بارك الله في جهودك.','g')}
+  try{await postReport(r);LS.s('p',null);tmsg('تم إرسال تقريرك بنجاح إلى المتابِع، بارك الله في جهودك.','g');remBanner.hidden=true}
   catch(e){if(e.message!=='auth'){LS.s('p',r);tmsg('تعذّر الإرسال؛ حُفظ التقرير وسيُعاد إرساله تلقائيًا.','r')}}
   finally{$('sendBtn').disabled=false}
 }
@@ -638,7 +651,7 @@ async function initT(){
     const res=await fetch(API+'/auth/me',{headers:{'X-Teacher-Token':TKEY}});
     const data=await res.json();
     if(!res.ok){LS.s('t_token','');TKEY='';showTeacherScreen('login');if(data.error)$('tlMsg').innerHTML='<div class="msg r">'+E(data.error)+'</div>';return}
-    if(data.mustChange){$('cpName').textContent=data.h;showTeacherScreen('change')}else{openTeacherApp(data.h)}
+    if(data.mustChange){$('cpName').textContent=data.h;showTeacherScreen('change')}else{openTeacherApp(data.h);showReminder(data.reminder)}
   }catch{if(T.h)openTeacherApp(T.h);else showTeacherScreen('login')}
 }
 
@@ -756,7 +769,7 @@ function dash(){
   N=[...new Set([...activeNames(),...D.filter(r=>r.m===m).map(r=>r.h)])];
   $('dash').innerHTML=N.map((h,k)=>{
     const rs=rsOf(h,m);
-    if(!rs.length) return `<div class="rw"><div class="top-row"><b>${E(h)}</b><span class="pill" style="background:var(--border);color:var(--muted)">لم يرسل هذا الشهر</span></div></div>`;
+    if(!rs.length){const sh=E(h).replace(/'/g,"\\'"); return `<div class="rw"><div class="top-row"><b>${E(h)}</b><div style="display:flex;gap:6px;align-items:center"><span class="pill" style="background:var(--border);color:var(--muted)">لم يرسل هذا الشهر</span><button class="btn s sm" onclick="sendReminder('${sh}')">تذكير</button></div></div></div>`;}
     const a=av(rs), pr=pm?rsOf(h,pm):[], d=pr.length?a-av(pr):null, at=avgAtt(rs);
     return `<div class="rw">
       <div class="top-row">
