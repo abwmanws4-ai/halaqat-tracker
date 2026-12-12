@@ -243,7 +243,7 @@ th{background:var(--primary-soft); color:var(--primary); font-weight:800}
         <p id="heroSub">نظام المتابعة الأسبوعية والحضور والتقييم الشهري</p>
       </div>
     </div>
-    <span class="badge-role" id="roleBadge">بوابة الأستاذ</span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="badge-role" id="roleBadge">بوابة الأستاذ</span><button id="adminLogoutTop" class="btn sm" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.35);color:#fff" hidden onclick="logout()">تسجيل خروج</button></div>
   </div>
 </header>
 
@@ -696,7 +696,7 @@ async function initT(){
 }
 
 /* ===== لوحة المتابِع ===== */
-let D=[], ACCS=[], N=[], AKEY=LS.g('admin_key','');
+try{localStorage.removeItem('admin_key')}catch{} let D=[], ACCS=[], N=[], AKEY=sessionStorage.getItem('admin_key')||'';
 const ml=m=>new Date(Math.floor(m/100),m%100-1,1).toLocaleDateString('ar',{month:'long',year:'numeric'});
 const rsOf=(h,m)=>D.filter(r=>r.h===h&&r.m===m).sort((a,b)=>a.w-b.w);
 const av=rs=>rs.length?Math.round(rs.reduce((s,r)=>s+pc(r.i),0)/rs.length):0;
@@ -709,12 +709,12 @@ const activeNames=()=>ACCS.filter(a=>!a.disabled).map(a=>a.h);
 async function doLogin(){
   AKEY=$('keyIn').value.trim();
   if(!AKEY) return;
-  LS.s('admin_key',AKEY);
+  sessionStorage.setItem('admin_key',AKEY);
   const ok=await load();
-  if(ok){$('loginBox').hidden=true;$('owner').hidden=false}
+  if(ok){$('loginBox').hidden=true;$('owner').hidden=false;$('adminLogoutTop').hidden=false}
   else{$('lmsg').innerHTML='<div class="msg r">الرمز السري غير صحيح أو تعذّر الاتصال بالخادم.</div>'}
 }
-function logout(){LS.s('admin_key','');location.reload()}
+function logout(){try{sessionStorage.removeItem('admin_key');localStorage.removeItem('admin_key')}catch{}AKEY='';location.reload()}
 
 async function load(){
   $('info').textContent='جارٍ تحديث البيانات...';
@@ -949,7 +949,7 @@ const isOwnerMode = location.search.includes('admin=1') || location.hash === '#a
 if(isOwnerMode){
   $('roleBadge').textContent='لوحة المتابِع';
   $('heroSub').textContent='إدارة الحسابات، مؤشرات الأداء، والحضور والغياب';
-  if(AKEY){$('owner').hidden=false;load().then(ok=>{if(!ok){$('owner').hidden=true;$('loginBox').hidden=false}})}
+  if(AKEY){$('owner').hidden=false;$('adminLogoutTop').hidden=false;load().then(ok=>{if(!ok){sessionStorage.removeItem('admin_key');$('owner').hidden=true;$('adminLogoutTop').hidden=true;$('loginBox').hidden=false}})}
   else{$('loginBox').hidden=false}
 }else{
   initT();
